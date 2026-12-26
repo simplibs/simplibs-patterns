@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
 
 
-PUNCTUATION = CharacterClass(Literal("!"), Literal("\""), Literal("#"), Literal("%"), Literal("&"), Literal("'"), Literal("("), Literal(")"), Literal("*"), Literal(","), Literal("-"), Literal("."), Literal("/"), Literal(":"), Literal(";"), Literal("?"), Literal("@"), Literal("["), Literal("\\"), Literal("]"), Literal("_"), Literal("{"), Literal("}"),)
+PUNCTUATION: Final = CharacterClass(Literal("!"), Literal("\""), Literal("#"), Literal("%"), Literal("&"), Literal("'"), Literal("("), Literal(")"), Literal("*"), Literal(","), Literal("-"), Literal("."), Literal("/"), Literal(":"), Literal(";"), Literal("?"), Literal("@"), Literal("["), Literal("\\"), Literal("]"), Literal("_"), Literal("{"), Literal("}"),)
 """Regex expression matching a single punctuation character.
 
 Init Params:

@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.text import LINE
+from typing import Final
+# Outers
+from ...text import LINE
 
 
-EMAIL_HEADER_VALUE = LINE
+EMAIL_HEADER_VALUE: Final = LINE
 """Regex expression matching an email header field value.
 
 Init Params:

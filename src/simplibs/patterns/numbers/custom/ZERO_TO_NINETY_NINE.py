@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
+from typing import Final
+# Outers
+from ...characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
 
 
-ZERO_TO_NINETY_NINE = NON_ZERO_DIGIT + DECIMAL_DIGIT | DECIMAL_DIGIT
+ZERO_TO_NINETY_NINE: Final = NON_ZERO_DIGIT + DECIMAL_DIGIT | DECIMAL_DIGIT
 """Regex expression matching an integer from 0 to 99 without leading zeros.
 
 Init Params:

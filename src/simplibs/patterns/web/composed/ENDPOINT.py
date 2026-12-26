@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.web.composed.URL_PATH import URL_PATH
+from typing import Final
+# Inners
+from .URL_PATH import URL_PATH
 
 
-ENDPOINT = URL_PATH
+ENDPOINT: Final = URL_PATH
 """Regex expression matching an endpoint path.
 
 Init Params:

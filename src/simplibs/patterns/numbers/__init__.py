@@ -44,6 +44,54 @@ from .custom.SECOND_NUMBER import SECOND_NUMBER
 from .custom.LATITUDE import LATITUDE
 from .custom.LONGITUDE import LONGITUDE
 
+__all__ = [
+    # pure
+    "INTEGER",
+    "DECIMAL",
+    "INTEGER_PART",
+    "FRACTIONAL_PART",
+    "DECIMAL_SEPARATOR",
+    "ZERO_TO_NINE",
+    "BINARY",
+    "OCTAL",
+    "HEX",
+    "EXPONENT",
+    "FRACTION",
+    # composed
+    "NUMBER",
+    "SIGNED",
+    "SIGNED_INTEGER",
+    "SIGNED_NUMBER",
+    "NON_NEGATIVE",
+    "NON_POSITIVE",
+    "NON_ZERO",
+    "EXPONENT_PART",
+    "SCIENTIFIC",
+    "RATIONAL_NUMBER",
+    "PERCENTAGE",
+    "PERMILLE",
+    "DIGIT_NUMBER",
+    "ONE_DIGIT_NUMBER",
+    "TWO_DIGIT_NUMBER",
+    "THREE_DIGIT_NUMBER",
+    "FOUR_DIGIT_NUMBER",
+    # custom
+    "ZERO",
+    "POSITIVE",
+    "NEGATIVE",
+    "ZERO_TO_NINETY_NINE",
+    "ZERO_TO_TWO_HUNDRED_FIFTY_FIVE",
+    "PORT_NUMBER",
+    "YEAR_NUMBER",
+    "MONTH_NUMBER",
+    "DAY_NUMBER",
+    "HOUR_NUMBER",
+    "MINUTE_NUMBER",
+    "SECOND_NUMBER",
+    "LATITUDE",
+    "LONGITUDE",
+]
+
 
 _DESIGN_NOTES = """
 # Numbers Patterns Sub-Package
@@ -100,4 +148,10 @@ Numbers in text — integers, decimals, signs, bases, scientific notation, fixed
 | `SECOND_NUMBER`                  | Regex Expression | A two-digit second.                                   |
 | `LATITUDE`                       | Regex Expression | A latitude in decimal degrees.                        |
 | `LONGITUDE`                      | Regex Expression | A longitude in decimal degrees.                       |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

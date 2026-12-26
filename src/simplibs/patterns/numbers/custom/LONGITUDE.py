@@ -1,18 +1,22 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE, OPTIONAL
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    ONE_OR_MORE,
+    OPTIONAL,
+)
+# Outers
+from ...characters import (
     DECIMAL_DIGIT,
     DOT,
     MINUS_SIGN,
     NON_ZERO_DIGIT,
 )
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
+from ..pure.INTEGER import INTEGER
 
 
-LONGITUDE = OPTIONAL(MINUS_SIGN) + (Literal("180") + OPTIONAL(DOT + ONE_OR_MORE(Literal("0"))) | Literal("1") + CharacterClass(CharacterRange("0", "7")) + DECIMAL_DIGIT + OPTIONAL(DOT + INTEGER) | OPTIONAL(NON_ZERO_DIGIT) + DECIMAL_DIGIT + OPTIONAL(DOT + INTEGER))
+LONGITUDE: Final = OPTIONAL(MINUS_SIGN) + (Literal("180") + OPTIONAL(DOT + ONE_OR_MORE(Literal("0"))) | Literal("1") + CharacterClass(CharacterRange("0", "7")) + DECIMAL_DIGIT + OPTIONAL(DOT + INTEGER) | OPTIONAL(NON_ZERO_DIGIT) + DECIMAL_DIGIT + OPTIONAL(DOT + INTEGER))
 """Regex expression matching a longitude in decimal degrees.
 
 Init Params:

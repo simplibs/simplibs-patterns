@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-ENUM_NAME = IDENTIFIER
+ENUM_NAME: Final = IDENTIFIER
 """Regex expression matching an enumeration name.
 
 Init Params:

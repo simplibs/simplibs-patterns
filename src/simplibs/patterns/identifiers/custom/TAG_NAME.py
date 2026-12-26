@@ -1,12 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-from simplibs.regex.presets.character_classes import LETTER
-# Patterns
-from simplibs.patterns.characters import DASH
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    ZERO_OR_MORE,
+    LETTER,
+)
+# Outers
+from ...characters import DASH
 
 
-TAG_NAME = LETTER + ZERO_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH))
+TAG_NAME: Final = LETTER + ZERO_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH))
 """Regex expression matching a markup tag name.
 
 Init Params:
@@ -23,9 +26,4 @@ Example:
     TAG_NAME
     # Matches: "div", "h1", "my-element"
     # Does not match: "1div", "-x", "", "a_b"
-"""
-
-_DESIGN_NOTES = """
-If XML-specific naming is needed, consider a separate XML tag-name term rather than broadening
-this HTML-oriented definition.
 """

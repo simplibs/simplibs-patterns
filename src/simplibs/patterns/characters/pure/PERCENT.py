@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-PERCENT = Literal("%")
+PERCENT: Final = Literal("%")
 """Regex expression matching the percent sign character.
 
 Init Params:

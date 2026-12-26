@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-EQUALS = Literal("=")
+EQUALS: Final = Literal("=")
 """Regex expression matching the equals sign character.
 
 Init Params:

@@ -1,10 +1,12 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+from simplibs.regex import ONE_OR_MORE
+# Outers
+from ...characters import DOT
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-QUALIFIED_IDENTIFIER = IDENTIFIER + ONE_OR_MORE(DOT + IDENTIFIER)
+QUALIFIED_IDENTIFIER: Final = IDENTIFIER + ONE_OR_MORE(DOT + IDENTIFIER)
 """Regex expression matching a dotted identifier with at least two parts.
 
 Init Params:

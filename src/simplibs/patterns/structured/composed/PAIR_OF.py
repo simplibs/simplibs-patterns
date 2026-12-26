@@ -1,9 +1,14 @@
-from simplibs.regex.base_class import Regex
-# Patterns
-from simplibs.patterns.characters import EQUALS
+from simplibs.regex import Regex
+# Outers
+from ..._validations import validate_regex_argument
+from ...characters import EQUALS
 
 
-def PAIR_OF(key: Regex, value: Regex, separator: Regex = EQUALS) -> Regex:
+def PAIR_OF(
+    key: Regex,
+    value: Regex,
+    separator: Regex = EQUALS,
+) -> Regex:
     """Build a regex expression matching a key and a value joined by a separator.
 
     Init Params:
@@ -20,5 +25,12 @@ def PAIR_OF(key: Regex, value: Regex, separator: Regex = EQUALS) -> Regex:
         # Matches: "age=42", "x=0"
         # Does not match: "age:42", "age=", "=42"
     """
+
+    # 1. Only regex expressions can be composed
+    validate_regex_argument(key, "key")
+    validate_regex_argument(value, "value")
+    validate_regex_argument(separator, "separator")
+
+    # 2. Compose the term
     return key + separator + value
 

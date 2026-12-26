@@ -1,10 +1,10 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE, ZERO_OR_MORE
-from simplibs.regex.presets.character_types import WHITESPACE
-# Patterns
-from simplibs.patterns.text.pure.WORD import WORD
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, ZERO_OR_MORE, WHITESPACE
+# Outers
+from ..pure.WORD import WORD
 
 
-WORDS = WORD + ZERO_OR_MORE(ONE_OR_MORE(WHITESPACE) + WORD)
+WORDS: Final = WORD + ZERO_OR_MORE(ONE_OR_MORE(WHITESPACE) + WORD)
 """Regex expression matching one or more words separated by whitespace.
 
 Init Params:

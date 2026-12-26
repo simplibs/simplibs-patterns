@@ -1,8 +1,6 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.lookaround import LOOKBEHIND
-# Patterns
-from simplibs.patterns.text.pure.NON_EMPTY_TEXT import NON_EMPTY_TEXT
+from simplibs.regex import Regex, Literal, LOOKBEHIND
+# Outers
+from ..pure.NON_EMPTY_TEXT import NON_EMPTY_TEXT
 
 
 def TEXT_AFTER(text: str) -> Regex:

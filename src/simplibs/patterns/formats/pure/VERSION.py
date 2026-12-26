@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.numbers import INTEGER
+from typing import Final
+from simplibs.regex import ONE_OR_MORE
+# Outers
+from ...characters import DOT
+from ...numbers import INTEGER
 
 
-VERSION = INTEGER + ONE_OR_MORE(DOT + INTEGER)
+VERSION: Final = INTEGER + ONE_OR_MORE(DOT + INTEGER)
 """Regex expression matching a dotted version number.
 
 Init Params:

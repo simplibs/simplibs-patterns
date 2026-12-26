@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-CONSTANT_NAME = IDENTIFIER
+CONSTANT_NAME: Final = IDENTIFIER
 """Regex expression matching a constant name.
 
 Init Params:

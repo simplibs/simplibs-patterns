@@ -1,17 +1,18 @@
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.formats import IPV4_ADDRESS, IPV6_ADDRESS
-from simplibs.patterns.web.pure.HOSTNAME import HOSTNAME
+from typing import Final
+from simplibs.regex import Literal
+# Outers
+from ...formats import IPV6_ADDRESS
+from ..pure.HOSTNAME import HOSTNAME
 
 
-URL_HOST = IPV4_ADDRESS | Literal("[") + IPV6_ADDRESS + Literal("]") | HOSTNAME
+URL_HOST: Final = Literal("[") + IPV6_ADDRESS + Literal("]") | HOSTNAME
 """Regex expression matching the host part of a URL.
 
 Init Params:
     (no parameters)
 
 Pattern:
-    `IPV4_ADDRESS`, an IPv6 address in square brackets, or a `HOSTNAME`.
+    An IPv6 address in square brackets, or a `HOSTNAME` (which covers the form of an IPv4 address).
 
 Example:
     URL_HOST
@@ -19,3 +20,11 @@ Example:
     # Does not match: "::1", "[::1", "a..b"
 """
 
+
+_DESIGN_NOTES = """
+# URL_HOST — No Separate IPv4 Alternative
+
+## Purpose
+The host part of a URL. An IPv4 alternative in front of `HOSTNAME` would cut a name such as
+`1.2.3.4.example.com` after the fourth number; `HOSTNAME` matches the IPv4 form itself.
+"""

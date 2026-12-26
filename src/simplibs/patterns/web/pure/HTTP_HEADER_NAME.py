@@ -1,9 +1,12 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    ONE_OR_MORE,
+)
+# Outers
+from ...characters import (
     AMPERSAND,
     ASTERISK,
     CARET,
@@ -20,7 +23,7 @@ from simplibs.patterns.characters import (
 )
 
 
-HTTP_HEADER_NAME = ONE_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), Literal("!"), HASH_SIGN, DOLLAR, PERCENT, AMPERSAND, SINGLE_QUOTE, ASTERISK, PLUS_SIGN, DASH, DOT, CARET, UNDERSCORE, Literal("`"), PIPE, TILDE))
+HTTP_HEADER_NAME: Final = ONE_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), Literal("!"), HASH_SIGN, DOLLAR, PERCENT, AMPERSAND, SINGLE_QUOTE, ASTERISK, PLUS_SIGN, DASH, DOT, CARET, UNDERSCORE, Literal("`"), PIPE, TILDE))
 """Regex expression matching an HTTP header field name.
 
 Init Params:

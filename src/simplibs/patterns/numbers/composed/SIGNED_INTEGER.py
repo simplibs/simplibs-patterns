@@ -1,9 +1,11 @@
-# Patterns
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
-from simplibs.patterns.numbers.composed.SIGNED import SIGNED
+from typing import Final
+# Outers
+from ..pure.INTEGER import INTEGER
+# Inners
+from .SIGNED import SIGNED
 
 
-SIGNED_INTEGER = SIGNED(INTEGER)
+SIGNED_INTEGER: Final = SIGNED(INTEGER)
 """Regex expression matching an integer with an optional sign.
 
 Init Params:

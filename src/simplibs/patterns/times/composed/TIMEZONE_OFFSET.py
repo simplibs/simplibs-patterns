@@ -1,10 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import COLON, SIGN
-from simplibs.patterns.times.pure.HOUR import HOUR
-from simplibs.patterns.times.pure.MINUTE import MINUTE
+from typing import Final
+# Outers
+from ...characters import COLON, SIGN
+from ..pure.HOUR import HOUR
+from ..pure.MINUTE import MINUTE
 
 
-TIMEZONE_OFFSET = SIGN + HOUR + COLON + MINUTE
+TIMEZONE_OFFSET: Final = SIGN + HOUR + COLON + MINUTE
 """Regex expression matching a UTC offset such as +02:00.
 
 Init Params:

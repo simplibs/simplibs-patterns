@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.custom.MINUTE_NUMBER import MINUTE_NUMBER
+from typing import Final
+# Inners
+from .MINUTE_NUMBER import MINUTE_NUMBER
 
 
-SECOND_NUMBER = MINUTE_NUMBER
+SECOND_NUMBER: Final = MINUTE_NUMBER
 """Regex expression matching a two-digit second.
 
 Init Params:

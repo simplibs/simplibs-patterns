@@ -1,10 +1,12 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.web.pure.DOMAIN_LABEL import DOMAIN_LABEL
+from typing import Final
+from simplibs.regex import ONE_OR_MORE
+# Outers
+from ...characters import DOT
+# Inners
+from .DOMAIN_LABEL import DOMAIN_LABEL
 
 
-DOMAIN = DOMAIN_LABEL + ONE_OR_MORE(DOT + DOMAIN_LABEL)
+DOMAIN: Final = DOMAIN_LABEL + ONE_OR_MORE(DOT + DOMAIN_LABEL)
 """Regex expression matching a domain name with at least two labels.
 
 Init Params:

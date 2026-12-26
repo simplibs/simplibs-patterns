@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.characters import COLON
-from simplibs.patterns.numbers import PORT_NUMBER
+from typing import Final
+# Outers
+from ...characters import COLON
+from ...numbers import PORT_NUMBER
 
 
-URL_PORT = COLON + PORT_NUMBER
+URL_PORT: Final = COLON + PORT_NUMBER
 """Regex expression matching the port part of a URL.
 
 Init Params:

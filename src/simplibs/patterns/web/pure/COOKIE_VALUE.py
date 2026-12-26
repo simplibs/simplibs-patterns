@@ -1,8 +1,7 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-from simplibs.regex.presets.character_types import WORD_CHARACTER
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, ZERO_OR_MORE
+# Outers
+from ...characters import (
     COLON,
     DASH,
     DOT,
@@ -11,18 +10,19 @@ from simplibs.patterns.characters import (
     PLUS_SIGN,
     SLASH,
     TILDE,
+    UNDERSCORE,
 )
 
 
-COOKIE_VALUE = ZERO_OR_MORE(CharacterClass(WORD_CHARACTER, DASH, DOT, TILDE, PERCENT, PLUS_SIGN, SLASH, EQUALS, COLON))
+COOKIE_VALUE: Final = ZERO_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), UNDERSCORE, DASH, DOT, TILDE, PERCENT, PLUS_SIGN, SLASH, EQUALS, COLON))
 """Regex expression matching a cookie value.
 
 Init Params:
     (no parameters)
 
 Pattern:
-    Word characters and ``- . ~ % + / = :``; may be empty.
-    Equivalent regex: `[\\w\\-.~%+/=:]*`
+    ASCII letters, digits and ``_``, ``- . ~ % + / = :``; may be empty.
+    Equivalent regex: `[a-zA-Z0-9_\\-.~%+/=:]*`
 
 Notes:
     The pattern accepts a conservative subset of the RFC 6265 cookie-octet characters.

@@ -56,7 +56,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 
 - [`ESCAPED_CHARACTER`](#escaped_character)
 
-[⬅️ Back to main README](../README.md#-characters--37-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -1000,7 +1002,9 @@ A backslash followed by one of:
 
 **Notes:**
 
-Generic escape syntax shared by many languages. Octal and named (`\N{...}`) escapes are not special-cased; they fall under the last alternative only when a single character follows.
+Generic escape syntax shared by many languages. Octal and named (`\N{...}`)
+escapes are not special-cased; they fall under the last alternative only when
+a single character follows.
 
 **Example usage:**
 ```python
@@ -1013,4 +1017,10 @@ ESCAPED_CHARACTER
 
 ---
 
-[⬅️ Back to main README](../README.md#-characters--37-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

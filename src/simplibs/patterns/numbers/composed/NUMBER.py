@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.numbers.pure.DECIMAL import DECIMAL
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
+from typing import Final
+# Outers
+from ..pure.DECIMAL import DECIMAL
+from ..pure.INTEGER import INTEGER
 
 
-NUMBER = DECIMAL | INTEGER
+NUMBER: Final = DECIMAL | INTEGER
 """Regex expression matching an unsigned integer or decimal number.
 
 Init Params:

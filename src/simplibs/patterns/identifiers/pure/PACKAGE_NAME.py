@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-PACKAGE_NAME = IDENTIFIER
+PACKAGE_NAME: Final = IDENTIFIER
 """Regex expression matching a package name.
 
 Init Params:

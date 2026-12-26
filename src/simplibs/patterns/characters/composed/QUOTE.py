@@ -1,10 +1,11 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-# Patterns
-from simplibs.patterns.characters.pure.DOUBLE_QUOTE import DOUBLE_QUOTE
-from simplibs.patterns.characters.pure.SINGLE_QUOTE import SINGLE_QUOTE
+from typing import Final
+from simplibs.regex import CharacterClass
+# Outers
+from ..pure.DOUBLE_QUOTE import DOUBLE_QUOTE
+from ..pure.SINGLE_QUOTE import SINGLE_QUOTE
 
 
-QUOTE = CharacterClass(SINGLE_QUOTE, DOUBLE_QUOTE)
+QUOTE: Final = CharacterClass(SINGLE_QUOTE, DOUBLE_QUOTE)
 """Regex expression matching a single quote character of either kind.
 
 Init Params:

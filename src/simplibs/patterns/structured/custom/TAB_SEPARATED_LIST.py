@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.literals import TAB
-# Patterns
-from simplibs.patterns.structured.composed.LIST_OF import LIST_OF
+from typing import Final
+from simplibs.regex import CharacterClass, ONE_OR_MORE, TAB
+# Outers
+from ..composed.LIST_OF import LIST_OF
 
 
-TAB_SEPARATED_LIST = LIST_OF(ONE_OR_MORE(CharacterClass(TAB, negate=True)), TAB)
+TAB_SEPARATED_LIST: Final = LIST_OF(ONE_OR_MORE(CharacterClass(TAB, negate=True)), TAB)
 """Regex expression matching a list of items separated by a tab.
 
 Init Params:

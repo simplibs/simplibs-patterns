@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-PARAMETER_NAME = IDENTIFIER
+PARAMETER_NAME: Final = IDENTIFIER
 """Regex expression matching a parameter name.
 
 Init Params:

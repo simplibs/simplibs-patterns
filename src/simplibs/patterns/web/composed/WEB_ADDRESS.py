@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.web.composed.HTTPS_URL import HTTPS_URL
-from simplibs.patterns.web.composed.HTTP_URL import HTTP_URL
+from typing import Final
+# Inners
+from .HTTPS_URL import HTTPS_URL
+from .HTTP_URL import HTTP_URL
 
 
-WEB_ADDRESS = HTTPS_URL | HTTP_URL
+WEB_ADDRESS: Final = HTTPS_URL | HTTP_URL
 """Regex expression matching a web address (http or https).
 
 Init Params:

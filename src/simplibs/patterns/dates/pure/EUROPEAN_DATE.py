@@ -1,11 +1,13 @@
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.dates.pure.DAY import DAY
-from simplibs.patterns.dates.pure.MONTH import MONTH
-from simplibs.patterns.dates.pure.YEAR import YEAR
+from typing import Final
+# Outers
+from ...characters import DOT
+# Inners
+from .DAY import DAY
+from .MONTH import MONTH
+from .YEAR import YEAR
 
 
-EUROPEAN_DATE = DAY + DOT + MONTH + DOT + YEAR
+EUROPEAN_DATE: Final = DAY + DOT + MONTH + DOT + YEAR
 """Regex expression matching a date in day.month.year form.
 
 Init Params:
@@ -23,9 +25,3 @@ Example:
     # Matches: "30.09.2026", "01.01.1999"
     # Does not match: "30.9.2026", "2026-09-30", "32.01.2026"
 """
-
-_DESIGN_NOTES = """
-A separate pattern could represent unpadded European date forms if that syntax is needed.
-Keeping `EUROPEAN_DATE` zero-padded preserves its current unambiguous `DD.MM.YYYY` definition.
-"""
-

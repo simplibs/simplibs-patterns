@@ -1,10 +1,13 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import EXACTLY
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    EXACTLY,
+)
 
 
-ULID = CharacterClass(CharacterRange("0", "7")) + EXACTLY(CharacterClass(CharacterRange("0", "9"), CharacterRange("A", "H"), Literal("J"), Literal("K"), Literal("M"), Literal("N"), CharacterRange("P", "T"), CharacterRange("V", "Z"),), 25,)
+ULID: Final = CharacterClass(CharacterRange("0", "7")) + EXACTLY(CharacterClass(CharacterRange("0", "9"), CharacterRange("A", "H"), Literal("J"), Literal("K"), Literal("M"), Literal("N"), CharacterRange("P", "T"), CharacterRange("V", "Z"),), 25,)
 """Regex expression matching a ULID.
 
 Init Params:

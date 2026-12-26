@@ -1,10 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import AT_SIGN
-from simplibs.patterns.web import DOMAIN
-from simplibs.patterns.addresses.pure.EMAIL_LOCAL_PART import EMAIL_LOCAL_PART
+from typing import Final
+# Outers
+from ...characters import AT_SIGN
+from ...web import DOMAIN
+from ..pure.EMAIL_LOCAL_PART import EMAIL_LOCAL_PART
 
 
-EMAIL_ADDRESS = EMAIL_LOCAL_PART + AT_SIGN + DOMAIN
+EMAIL_ADDRESS: Final = EMAIL_LOCAL_PART + AT_SIGN + DOMAIN
 """Regex expression matching an email address.
 
 Init Params:

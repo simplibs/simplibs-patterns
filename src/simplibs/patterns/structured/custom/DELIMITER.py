@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.structured.custom.SEPARATOR import SEPARATOR
+from typing import Final
+# Inners
+from .SEPARATOR import SEPARATOR
 
 
-DELIMITER = SEPARATOR
+DELIMITER: Final = SEPARATOR
 """Regex expression matching a delimiter character.
 
 Init Params:

@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_classes import UPPERCASE_LETTER
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, UPPERCASE_LETTER
 
 
-UPPERCASE_TEXT = ONE_OR_MORE(UPPERCASE_LETTER)
+UPPERCASE_TEXT: Final = ONE_OR_MORE(UPPERCASE_LETTER)
 """Regex expression matching text made only of uppercase ASCII letters.
 
 Init Params:

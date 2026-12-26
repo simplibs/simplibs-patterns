@@ -1,7 +1,6 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from simplibs.regex import Regex, Literal
+# Outers
+from ..pure.IDENTIFIER import IDENTIFIER
 
 
 def IDENTIFIER_WITH_SUFFIX(suffix: str) -> Regex:

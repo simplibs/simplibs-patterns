@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import SLASH
-from simplibs.patterns.web.pure.URL_CHARACTER import URL_CHARACTER
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import SLASH
+from ..pure.URL_CHARACTER import URL_CHARACTER
 
 
-URL_PATH = SLASH + ZERO_OR_MORE(URL_CHARACTER)
+URL_PATH: Final = SLASH + ZERO_OR_MORE(URL_CHARACTER)
 """Regex expression matching the path part of a URL.
 
 Init Params:

@@ -1,6 +1,4 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import EXACTLY
+from simplibs.regex import Regex, ANY, EXACTLY
 
 
 def TEXT_OF_LENGTH(length: int) -> Regex:

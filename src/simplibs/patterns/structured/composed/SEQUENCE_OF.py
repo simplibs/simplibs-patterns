@@ -1,5 +1,6 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
+from simplibs.regex import Regex, ONE_OR_MORE
+# Outers
+from ..._validations import validate_regex_argument
 
 
 def SEQUENCE_OF(item: Regex) -> Regex:
@@ -17,12 +18,18 @@ def SEQUENCE_OF(item: Regex) -> Regex:
         # Matches: "ab", "ababab"
         # Does not match: "", "aba"
     """
+
+    # 1. Only regex expressions can be composed
+    validate_regex_argument(item, "item")
+
+    # 2. Compose the term
     return ONE_OR_MORE(item)
 
 
 _DESIGN_NOTES = """
-When `item` is already quantified, wrapping behavior matters because directly appending `+` can
-change how the underlying regex engine interprets the expression. Preserve this constraint if
-`SEQUENCE_OF` is changed.
-"""
+# SEQUENCE_OF — Repetition of a Term
 
+## Purpose
+One or more occurrences in a row. The item is wrapped by `ONE_OR_MORE`, never followed by a bare
+`+`: after an already quantified item that would change the meaning.
+"""

@@ -1,12 +1,16 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import BETWEEN, EXACTLY
-from simplibs.regex.presets.character_classes import UPPERCASE_LETTER
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    BETWEEN,
+    EXACTLY,
+    UPPERCASE_LETTER,
+)
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-IBAN = EXACTLY(UPPERCASE_LETTER, 2) + EXACTLY(DECIMAL_DIGIT, 2) + BETWEEN(CharacterClass(CharacterRange("A", "Z"), CharacterRange("0", "9")), 11, 30)
+IBAN: Final = EXACTLY(UPPERCASE_LETTER, 2) + EXACTLY(DECIMAL_DIGIT, 2) + BETWEEN(CharacterClass(CharacterRange("A", "Z"), CharacterRange("0", "9")), 11, 30)
 """Regex expression matching an IBAN without spaces.
 
 Init Params:

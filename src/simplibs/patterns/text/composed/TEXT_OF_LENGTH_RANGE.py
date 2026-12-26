@@ -1,6 +1,4 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import BETWEEN
+from simplibs.regex import Regex, ANY, BETWEEN
 
 
 def TEXT_OF_LENGTH_RANGE(min_length: int, max_length: int) -> Regex:

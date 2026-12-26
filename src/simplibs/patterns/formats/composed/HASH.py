@@ -1,10 +1,11 @@
-# Patterns
-from simplibs.patterns.formats.pure.MD5 import MD5
-from simplibs.patterns.formats.pure.SHA1 import SHA1
-from simplibs.patterns.formats.pure.SHA256 import SHA256
+from typing import Final
+# Outers
+from ..pure.MD5 import MD5
+from ..pure.SHA1 import SHA1
+from ..pure.SHA256 import SHA256
 
 
-HASH = SHA256 | SHA1 | MD5
+HASH: Final = SHA256 | SHA1 | MD5
 """Regex expression matching a common hash digest in hex.
 
 Init Params:

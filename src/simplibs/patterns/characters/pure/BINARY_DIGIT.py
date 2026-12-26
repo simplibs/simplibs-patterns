@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
 
 
-BINARY_DIGIT = CharacterClass(Literal("0"), Literal("1"))
+BINARY_DIGIT: Final = CharacterClass(Literal("0"), Literal("1"))
 """Regex expression matching a single binary digit.
 
 Init Params:

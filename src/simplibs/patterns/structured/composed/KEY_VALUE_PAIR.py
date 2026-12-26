@@ -1,10 +1,12 @@
-# Patterns
-from simplibs.patterns.text import NON_WHITESPACE_TEXT
-from simplibs.patterns.identifiers import IDENTIFIER
-from simplibs.patterns.structured.composed.PAIR_OF import PAIR_OF
+from typing import Final
+# Outers
+from ...text import NON_WHITESPACE_TEXT
+from ...identifiers import IDENTIFIER
+# Inners
+from .PAIR_OF import PAIR_OF
 
 
-KEY_VALUE_PAIR = PAIR_OF(IDENTIFIER, NON_WHITESPACE_TEXT)
+KEY_VALUE_PAIR: Final = PAIR_OF(IDENTIFIER, NON_WHITESPACE_TEXT)
 """Regex expression matching a key=value pair.
 
 Init Params:

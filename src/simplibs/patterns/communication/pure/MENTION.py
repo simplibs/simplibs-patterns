@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.communication.pure.USER_HANDLE import USER_HANDLE
+from typing import Final
+# Inners
+from .USER_HANDLE import USER_HANDLE
 
 
-MENTION = USER_HANDLE
+MENTION: Final = USER_HANDLE
 """Regex expression matching a mention.
 
 Init Params:

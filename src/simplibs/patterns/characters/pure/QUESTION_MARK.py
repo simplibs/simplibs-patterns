@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-QUESTION_MARK = Literal("?")
+QUESTION_MARK: Final = Literal("?")
 """Regex expression matching the question mark character.
 
 Init Params:

@@ -1,12 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import BETWEEN
-from simplibs.regex.presets.character_classes import ALPHANUMERIC
-# Patterns
-from simplibs.patterns.characters import DASH, SPACE
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    BETWEEN,
+    ALPHANUMERIC,
+)
+# Outers
+from ...characters import DASH, SPACE
 
 
-POSTAL_CODE = ALPHANUMERIC + BETWEEN(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), SPACE, DASH), 1, 8) + ALPHANUMERIC
+POSTAL_CODE: Final = ALPHANUMERIC + BETWEEN(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), SPACE, DASH), 1, 8) + ALPHANUMERIC
 """Regex expression matching a postal code in a generic international form.
 
 Init Params:

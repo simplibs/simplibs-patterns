@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.characters import DOT
+from typing import Final
+# Outers
+from ...characters import DOT
 
 
-DECIMAL_SEPARATOR = DOT
+DECIMAL_SEPARATOR: Final = DOT
 """Regex expression matching the decimal separator.
 
 Init Params:

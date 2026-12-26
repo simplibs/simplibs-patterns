@@ -1,9 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import HASH_SIGN
-from simplibs.patterns.web.composed.FRAGMENT_IDENTIFIER import FRAGMENT_IDENTIFIER
+from typing import Final
+# Outers
+from ...characters import HASH_SIGN
+# Inners
+from .FRAGMENT_IDENTIFIER import FRAGMENT_IDENTIFIER
 
 
-URL_FRAGMENT = HASH_SIGN + FRAGMENT_IDENTIFIER
+URL_FRAGMENT: Final = HASH_SIGN + FRAGMENT_IDENTIFIER
 """Regex expression matching the fragment part of a URL.
 
 Init Params:

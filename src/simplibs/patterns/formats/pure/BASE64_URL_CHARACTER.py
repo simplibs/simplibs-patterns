@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-# Patterns
-from simplibs.patterns.characters import DASH, UNDERSCORE
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange
+# Outers
+from ...characters import DASH, UNDERSCORE
 
 
-BASE64_URL_CHARACTER = CharacterClass(CharacterRange("A", "Z"), CharacterRange("a", "z"), CharacterRange("0", "9"), DASH, UNDERSCORE)
+BASE64_URL_CHARACTER: Final = CharacterClass(CharacterRange("A", "Z"), CharacterRange("a", "z"), CharacterRange("0", "9"), DASH, UNDERSCORE)
 """Regex expression matching a character of the URL-safe Base64 alphabet.
 
 Init Params:

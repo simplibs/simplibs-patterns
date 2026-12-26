@@ -45,7 +45,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`TIMESTAMP`](#timestamp)
 - [`UNIX_TIMESTAMP`](#unix_timestamp)
 
-[⬅️ Back to main README](../README.md#-times--26-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -606,10 +608,6 @@ Regex expression matching a date and a time together.
 **Pattern:**
 An `ISO_DATE`, a `T` or a space, and an `ISO_TIME`.
 
-```regex
-[0-9]{4}\-(?:0[1-9]|1[0-2])\-(?:0[1-9]|[1-2][0-9]|3[01])[T ](?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?
-```
-
 **Example usage:**
 ```python
 DATE_TIME
@@ -630,10 +628,6 @@ Regex expression matching an ISO 8601 timestamp with a time zone.
 
 **Pattern:**
 A `DATE_TIME` followed by a mandatory `TIMEZONE`.
-
-```regex
-[0-9]{4}\-(?:0[1-9]|1[0-2])\-(?:0[1-9]|[1-2][0-9]|3[01])[T ](?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?(?:Z|[+\-](?:[01][0-9]|2[0-3]):[0-5][0-9])
-```
 
 **Example usage:**
 ```python
@@ -671,4 +665,10 @@ UNIX_TIMESTAMP
 
 ---
 
-[⬅️ Back to main README](../README.md#-times--26-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

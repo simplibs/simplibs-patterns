@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-PLUS_SIGN = Literal("+")
+PLUS_SIGN: Final = Literal("+")
 """Regex expression matching the plus sign character.
 
 Init Params:

@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_types import NON_WHITESPACE
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, NON_WHITESPACE
 
 
-NON_WHITESPACE_TEXT = ONE_OR_MORE(NON_WHITESPACE)
+NON_WHITESPACE_TEXT: Final = ONE_OR_MORE(NON_WHITESPACE)
 """Regex expression matching text without any whitespace.
 
 Init Params:

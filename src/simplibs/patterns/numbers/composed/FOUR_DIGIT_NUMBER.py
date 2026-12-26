@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.composed.DIGIT_NUMBER import DIGIT_NUMBER
+from typing import Final
+# Inners
+from .DIGIT_NUMBER import DIGIT_NUMBER
 
 
-FOUR_DIGIT_NUMBER = DIGIT_NUMBER(4)
+FOUR_DIGIT_NUMBER: Final = DIGIT_NUMBER(4)
 """Regex expression matching a number of exactly four digits.
 
 Init Params:

@@ -1,9 +1,10 @@
-from simplibs.regex.presets.quantifiers import BETWEEN
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import BETWEEN
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-CREDIT_CARD_NUMBER = BETWEEN(DECIMAL_DIGIT, 13, 19)
+CREDIT_CARD_NUMBER: Final = BETWEEN(DECIMAL_DIGIT, 13, 19)
 """Regex expression matching a credit card number without separators.
 
 Init Params:

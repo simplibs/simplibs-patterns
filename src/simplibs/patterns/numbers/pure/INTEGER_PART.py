@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
+from typing import Final
+# Inners
+from .INTEGER import INTEGER
 
 
-INTEGER_PART = INTEGER
+INTEGER_PART: Final = INTEGER
 """Regex expression matching the integer part of a decimal number.
 
 Init Params:

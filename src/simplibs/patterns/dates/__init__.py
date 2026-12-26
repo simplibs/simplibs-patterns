@@ -22,6 +22,32 @@ from .custom.MONTH_ABBREVIATION import MONTH_ABBREVIATION
 from .custom.WEEKDAY_NAME import WEEKDAY_NAME
 from .custom.WEEKDAY_ABBREVIATION import WEEKDAY_ABBREVIATION
 
+__all__ = [
+    # pure
+    "YEAR",
+    "MONTH",
+    "DAY",
+    "DAY_OF_MONTH",
+    "WEEKDAY",
+    "QUARTER",
+    "ISO_DATE",
+    "DATE",
+    "CALENDAR_DATE",
+    "EUROPEAN_DATE",
+    "US_DATE",
+    "ORDINAL_DATE",
+    "WEEK_DATE",
+    # composed
+    "DATE_WITH_SEPARATOR",
+    # custom
+    "DAY_OF_YEAR",
+    "WEEK_NUMBER",
+    "MONTH_NAME",
+    "MONTH_ABBREVIATION",
+    "WEEKDAY_NAME",
+    "WEEKDAY_ABBREVIATION",
+]
+
 
 _DESIGN_NOTES = """
 # Dates Patterns Sub-Package
@@ -56,4 +82,10 @@ Calendar dates and their components — year, month, day, week, weekday names, q
 | `ORDINAL_DATE`         | Regex Expression | A year with a day-of-year number.                     |
 | `WEEK_DATE`            | Regex Expression | An ISO week date.                                     |
 | `DATE_WITH_SEPARATOR`  | Factory          | Builds a year-month-day date with a custom separator. |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

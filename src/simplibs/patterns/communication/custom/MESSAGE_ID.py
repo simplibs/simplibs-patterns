@@ -1,14 +1,17 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_types import WHITESPACE
-# Patterns
-from simplibs.patterns.characters import AT_SIGN
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    Literal,
+    ONE_OR_MORE,
+    WHITESPACE,
+)
+# Outers
+from ...characters import AT_SIGN
 
 
 _PART = ONE_OR_MORE(CharacterClass(AT_SIGN, Literal("<"), Literal(">"), WHITESPACE, negate=True))
 
-MESSAGE_ID = Literal("<") + _PART + AT_SIGN + _PART + Literal(">")
+MESSAGE_ID: Final = Literal("<") + _PART + AT_SIGN + _PART + Literal(">")
 """Regex expression matching an email Message-ID.
 
 Init Params:

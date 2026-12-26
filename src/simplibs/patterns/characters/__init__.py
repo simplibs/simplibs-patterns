@@ -39,6 +39,49 @@ from .composed.SPECIAL_CHARACTER import SPECIAL_CHARACTER
 # Custom:
 from .custom.ESCAPED_CHARACTER import ESCAPED_CHARACTER
 
+__all__ = [
+    # pure
+    "DECIMAL_DIGIT",
+    "NON_ZERO_DIGIT",
+    "BINARY_DIGIT",
+    "OCTAL_DIGIT",
+    "SPACE",
+    "PLUS_SIGN",
+    "MINUS_SIGN",
+    "DASH",
+    "DOT",
+    "COMMA",
+    "COLON",
+    "SEMICOLON",
+    "SLASH",
+    "SINGLE_QUOTE",
+    "DOUBLE_QUOTE",
+    "UNDERSCORE",
+    "AT_SIGN",
+    "HASH_SIGN",
+    "DOLLAR",
+    "PERCENT",
+    "AMPERSAND",
+    "ASTERISK",
+    "EQUALS",
+    "PIPE",
+    "CARET",
+    "TILDE",
+    "QUESTION_MARK",
+    "PARENTHESIS",
+    "BRACKET",
+    "BRACE",
+    "PUNCTUATION",
+    "SYMBOL",
+    "UNICODE_LETTER",
+    # composed
+    "SIGN",
+    "QUOTE",
+    "SPECIAL_CHARACTER",
+    # custom
+    "ESCAPED_CHARACTER",
+]
+
 
 _DESIGN_NOTES = """
 # Characters Patterns Sub-Package
@@ -91,4 +134,10 @@ Single characters and character classes — digits, letters, whitespace, punctua
 | `QUOTE`              | Regex Expression | A single quote character of either kind.           |
 | `SPECIAL_CHARACTER`  | Regex Expression | A single punctuation or symbol character.          |
 | `ESCAPED_CHARACTER`  | Regex Expression | A single backslash escape sequence.                |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

@@ -28,6 +28,38 @@ from .composed.DATE_TIME import DATE_TIME
 from .custom.TIMESTAMP import TIMESTAMP
 from .custom.UNIX_TIMESTAMP import UNIX_TIMESTAMP
 
+__all__ = [
+    # pure
+    "HOUR",
+    "MINUTE",
+    "SECOND",
+    "HOUR_12",
+    "AM",
+    "PM",
+    "TIME",
+    "TIME_WITH_COLONS",
+    "TWENTY_FOUR_HOUR_TIME",
+    "COMPACT_TIME",
+    "TIME_WITHOUT_COLONS",
+    # composed
+    "MILLISECOND",
+    "MICROSECOND",
+    "MERIDIEM",
+    "TIMEZONE_OFFSET",
+    "UTC_OFFSET",
+    "TIMEZONE",
+    "TIME_WITH_SECONDS",
+    "TIME_WITH_FRACTION",
+    "ISO_TIME",
+    "TWELVE_HOUR_TIME",
+    "TIMEZONE_TIME",
+    "UTC_TIME",
+    "DATE_TIME",
+    # custom
+    "TIMESTAMP",
+    "UNIX_TIMESTAMP",
+]
+
 
 _DESIGN_NOTES = """
 # Times Patterns Sub-Package
@@ -68,4 +100,10 @@ Times of day and moments in time — hours, minutes, seconds, fractions, AM/PM, 
 | `DATE_TIME`             | Regex Expression | A date and a time together.                |
 | `TIMESTAMP`             | Regex Expression | An ISO 8601 timestamp with a time zone.    |
 | `UNIX_TIMESTAMP`        | Regex Expression | A Unix timestamp in seconds.               |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

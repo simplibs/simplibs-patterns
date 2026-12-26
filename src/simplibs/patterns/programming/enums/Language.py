@@ -18,3 +18,14 @@ class Language(Enum):
     PYTHON = "python"
     JAVASCRIPT = "javascript"
 
+
+_DESIGN_NOTES = """
+# Language — the Selector of the Language Factories
+
+## Purpose
+`COMMENT(Language.PYTHON)`: one term per construct, with the language as a parameter, instead of
+one term per language.
+
+## Why an Enum and Not a String
+A closed set of members is offered by the editor, and a typo is refused at the call.
+"""

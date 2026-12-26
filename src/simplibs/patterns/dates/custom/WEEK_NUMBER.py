@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, Literal
+# Outers
+from ...characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
 
 
-WEEK_NUMBER = Literal("0") + NON_ZERO_DIGIT | CharacterClass(CharacterRange("1", "4")) + DECIMAL_DIGIT | Literal("5") + CharacterClass(CharacterRange("0", "3"))
+WEEK_NUMBER: Final = Literal("0") + NON_ZERO_DIGIT | CharacterClass(CharacterRange("1", "4")) + DECIMAL_DIGIT | Literal("5") + CharacterClass(CharacterRange("0", "3"))
 """Regex expression matching a two-digit ISO week number.
 
 Init Params:

@@ -1,13 +1,17 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE, OPTIONAL
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, DOT, MINUS_SIGN
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    ONE_OR_MORE,
+    OPTIONAL,
+)
+# Outers
+from ...characters import DECIMAL_DIGIT, DOT, MINUS_SIGN
+from ..pure.INTEGER import INTEGER
 
 
-LATITUDE = OPTIONAL(MINUS_SIGN) + (Literal("90") + OPTIONAL(DOT + ONE_OR_MORE(Literal("0"))) | OPTIONAL(CharacterClass(CharacterRange("1", "8"))) + DECIMAL_DIGIT + OPTIONAL(DOT + INTEGER))
+LATITUDE: Final = OPTIONAL(MINUS_SIGN) + (Literal("90") + OPTIONAL(DOT + ONE_OR_MORE(Literal("0"))) | OPTIONAL(CharacterClass(CharacterRange("1", "8"))) + DECIMAL_DIGIT + OPTIONAL(DOT + INTEGER))
 """Regex expression matching a latitude in decimal degrees.
 
 Init Params:

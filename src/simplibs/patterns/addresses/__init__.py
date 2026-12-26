@@ -11,6 +11,21 @@ from .custom.POSTAL_CODE import POSTAL_CODE
 from .custom.ZIP_CODE import ZIP_CODE
 from .custom.STREET_ADDRESS import STREET_ADDRESS
 
+__all__ = [
+    # pure
+    "EMAIL_LOCAL_PART",
+    # composed
+    "IP_ADDRESS",
+    "PO_BOX",
+    # custom
+    "EMAIL_ADDRESS",
+    "PHONE_NUMBER",
+    "INTERNATIONAL_PHONE_NUMBER",
+    "POSTAL_CODE",
+    "ZIP_CODE",
+    "STREET_ADDRESS",
+]
+
 
 _DESIGN_NOTES = """
 # Addresses Patterns Sub-Package
@@ -34,4 +49,10 @@ Addresses of people and machines — IP, email, phone numbers, postal codes, str
 | `ZIP_CODE`                   | Regex Expression | A US ZIP code.                                 |
 | `STREET_ADDRESS`             | Regex Expression | A street address line in a lenient form.       |
 | `PO_BOX`                     | Regex Expression | A P.O. box line.                               |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

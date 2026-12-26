@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.web.pure.HTTP_HEADER_NAME import HTTP_HEADER_NAME
+from typing import Final
+# Inners
+from .HTTP_HEADER_NAME import HTTP_HEADER_NAME
 
 
-COOKIE_NAME = HTTP_HEADER_NAME
+COOKIE_NAME: Final = HTTP_HEADER_NAME
 """Regex expression matching a cookie name.
 
 Init Params:

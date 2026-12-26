@@ -29,6 +29,39 @@ from .custom.BASE64_URL import BASE64_URL
 from .custom.ULID import ULID
 from .custom.JWT import JWT
 
+__all__ = [
+    # pure
+    "UUID",
+    "GUID",
+    "HEX_COLOR",
+    "VERSION",
+    "MAC_ADDRESS",
+    "IPV4_ADDRESS",
+    "ISBN10",
+    "ISBN13",
+    "ISSN",
+    "BASE64_CHARACTER",
+    "BASE64_URL_CHARACTER",
+    "HEX_STRING",
+    "MD5",
+    "SHA1",
+    "SHA256",
+    # composed
+    "RGB_COLOR",
+    "RGBA_COLOR",
+    "ISBN",
+    "HASH",
+    # custom
+    "SEMVER",
+    "IPV6_ADDRESS",
+    "CREDIT_CARD_NUMBER",
+    "IBAN",
+    "BASE64",
+    "BASE64_URL",
+    "ULID",
+    "JWT",
+]
+
 
 _DESIGN_NOTES = """
 # Formats Patterns Sub-Package
@@ -70,4 +103,10 @@ Well-known text formats — UUID, colors, versions, MAC and IP addresses, ISBN/I
 | `HASH`                 | Regex Expression | A common hash digest in hex.                 |
 | `ULID`                 | Regex Expression | A ULID.                                      |
 | `JWT`                  | Regex Expression | A JSON Web Token.                            |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

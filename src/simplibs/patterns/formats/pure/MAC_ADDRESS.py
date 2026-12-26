@@ -1,10 +1,10 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
-# Patterns
-from simplibs.patterns.characters import COLON
+from typing import Final
+from simplibs.regex import EXACTLY, HEX_DIGIT
+# Outers
+from ...characters import COLON
 
 
-MAC_ADDRESS = EXACTLY(HEX_DIGIT, 2) + EXACTLY(COLON + EXACTLY(HEX_DIGIT, 2), 5)
+MAC_ADDRESS: Final = EXACTLY(HEX_DIGIT, 2) + EXACTLY(COLON + EXACTLY(HEX_DIGIT, 2), 5)
 """Regex expression matching a MAC address.
 
 Init Params:

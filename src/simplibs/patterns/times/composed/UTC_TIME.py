@@ -1,9 +1,10 @@
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.times.composed.ISO_TIME import ISO_TIME
+from typing import Final
+from simplibs.regex import Literal
+# Inners
+from .ISO_TIME import ISO_TIME
 
 
-UTC_TIME = ISO_TIME + Literal("Z")
+UTC_TIME: Final = ISO_TIME + Literal("Z")
 """Regex expression matching an ISO time in UTC.
 
 Init Params:

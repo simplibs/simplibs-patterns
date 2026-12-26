@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange
 
 
-WEEKDAY = CharacterClass(CharacterRange("1", "7"))
+WEEKDAY: Final = CharacterClass(CharacterRange("1", "7"))
 """Regex expression matching an ISO weekday number.
 
 Init Params:

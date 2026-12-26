@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.text.composed.WORDS import WORDS
+from typing import Final
+# Inners
+from .WORDS import WORDS
 
 
-WORD_LIST = WORDS
+WORD_LIST: Final = WORDS
 """Regex expression matching a list of words.
 
 Init Params:

@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
+from typing import Final
+from simplibs.regex import EXACTLY, HEX_DIGIT
 
 
-SHA1 = EXACTLY(HEX_DIGIT, 40)
+SHA1: Final = EXACTLY(HEX_DIGIT, 40)
 """Regex expression matching a SHA-1 digest in hex.
 
 Init Params:

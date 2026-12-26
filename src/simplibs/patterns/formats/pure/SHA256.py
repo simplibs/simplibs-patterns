@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
+from typing import Final
+from simplibs.regex import EXACTLY, HEX_DIGIT
 
 
-SHA256 = EXACTLY(HEX_DIGIT, 64)
+SHA256: Final = EXACTLY(HEX_DIGIT, 64)
 """Regex expression matching a SHA-256 digest in hex.
 
 Init Params:

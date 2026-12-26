@@ -1,6 +1,4 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.anchors import WORD_BOUNDARY
+from simplibs.regex import Regex, Literal, WORD_BOUNDARY
 
 
 def WHOLE_WORD(text: str) -> Regex:

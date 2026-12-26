@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange
 
 
-OCTAL_DIGIT = CharacterClass(CharacterRange("0", "7"))
+OCTAL_DIGIT: Final = CharacterClass(CharacterRange("0", "7"))
 """Regex expression matching a single octal digit.
 
 Init Params:

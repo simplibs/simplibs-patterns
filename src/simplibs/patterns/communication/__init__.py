@@ -18,6 +18,28 @@ from .custom.USERNAME import USERNAME
 from .custom.DISPLAY_NAME import DISPLAY_NAME
 from .custom.MESSAGE_ID import MESSAGE_ID
 
+__all__ = [
+    # pure
+    "EMAIL",
+    "USER_HANDLE",
+    "MENTION",
+    "SOCIAL_HANDLE",
+    "HASHTAG",
+    "SUBJECT",
+    "REPLY_ADDRESS",
+    "SENDER_ADDRESS",
+    "RECIPIENT_ADDRESS",
+    "EMAIL_HEADER_NAME",
+    "EMAIL_HEADER_VALUE",
+    # composed
+    "EMAIL_HEADER",
+    "EMAIL_SUBJECT",
+    # custom
+    "USERNAME",
+    "DISPLAY_NAME",
+    "MESSAGE_ID",
+]
+
 
 _DESIGN_NOTES = """
 # Communication Patterns Sub-Package
@@ -48,4 +70,10 @@ Communication artefacts — email, user names and handles, hashtags, display nam
 | `EMAIL_HEADER_VALUE` | Regex Expression | An email header field value.    |
 | `EMAIL_HEADER`       | Regex Expression | An email header line.           |
 | `EMAIL_SUBJECT`      | Regex Expression | An email Subject header line.   |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

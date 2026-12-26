@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-HASH_SIGN = Literal("#")
+HASH_SIGN: Final = Literal("#")
 """Regex expression matching the hash sign character.
 
 Init Params:

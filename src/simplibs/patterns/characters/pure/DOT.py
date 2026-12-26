@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-DOT = Literal(".")
+DOT: Final = Literal(".")
 """Regex expression matching the dot character.
 
 Init Params:

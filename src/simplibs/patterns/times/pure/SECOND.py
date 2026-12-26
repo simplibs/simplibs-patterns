@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import SECOND_NUMBER
+from typing import Final
+# Outers
+from ...numbers import SECOND_NUMBER
 
 
-SECOND = SECOND_NUMBER
+SECOND: Final = SECOND_NUMBER
 """Regex expression matching a two-digit second (00–59).
 
 Init Params:

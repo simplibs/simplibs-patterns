@@ -1,7 +1,9 @@
-from simplibs.regex.base_class import Regex
-# Patterns
-from simplibs.patterns.characters import COMMA
-from simplibs.patterns.structured.composed.DELIMITED_BY import DELIMITED_BY
+from simplibs.regex import Regex
+# Outers
+from ..._validations import validate_regex_argument
+from ...characters import COMMA
+# Inners
+from .DELIMITED_BY import DELIMITED_BY
 
 
 def LIST_OF(item: Regex, separator: Regex = COMMA) -> Regex:
@@ -20,5 +22,11 @@ def LIST_OF(item: Regex, separator: Regex = COMMA) -> Regex:
         # Matches: "1", "1,2,3", "42,7"
         # Does not match: "", "1,", "1,,2", "1 2"
     """
+
+    # 1. Only regex expressions can be composed
+    validate_regex_argument(item, "item")
+    validate_regex_argument(separator, "separator")
+
+    # 2. Compose the term
     return DELIMITED_BY(item, separator)
 

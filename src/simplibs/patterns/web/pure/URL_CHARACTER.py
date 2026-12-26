@@ -1,8 +1,7 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, Literal
+# Outers
+from ...characters import (
     AMPERSAND,
     ASTERISK,
     AT_SIGN,
@@ -22,7 +21,7 @@ from simplibs.patterns.characters import (
 )
 
 
-URL_CHARACTER = CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH, DOT, UNDERSCORE, TILDE, PERCENT, SLASH, COLON, AT_SIGN, EQUALS, Literal("!"), DOLLAR, AMPERSAND, SINGLE_QUOTE, Literal("("), Literal(")"), ASTERISK, PLUS_SIGN, COMMA, SEMICOLON,)
+URL_CHARACTER: Final = CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH, DOT, UNDERSCORE, TILDE, PERCENT, SLASH, COLON, AT_SIGN, EQUALS, Literal("!"), DOLLAR, AMPERSAND, SINGLE_QUOTE, Literal("("), Literal(")"), ASTERISK, PLUS_SIGN, COMMA, SEMICOLON,)
 """Regex expression matching a character allowed in a URL path, query or fragment.
 
 Init Params:

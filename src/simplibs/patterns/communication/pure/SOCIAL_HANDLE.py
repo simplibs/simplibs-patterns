@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.communication.pure.USER_HANDLE import USER_HANDLE
+from typing import Final
+# Inners
+from .USER_HANDLE import USER_HANDLE
 
 
-SOCIAL_HANDLE = USER_HANDLE
+SOCIAL_HANDLE: Final = USER_HANDLE
 """Regex expression matching a social media handle.
 
 Init Params:

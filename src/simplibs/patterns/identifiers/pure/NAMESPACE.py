@@ -1,10 +1,12 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import DOT
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-NAMESPACE = IDENTIFIER + ZERO_OR_MORE(DOT + IDENTIFIER)
+NAMESPACE: Final = IDENTIFIER + ZERO_OR_MORE(DOT + IDENTIFIER)
 """Regex expression matching a namespace path of one or more parts.
 
 Init Params:

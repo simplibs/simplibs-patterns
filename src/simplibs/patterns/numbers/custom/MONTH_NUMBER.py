@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, Literal
+# Outers
+from ...characters import NON_ZERO_DIGIT
 
 
-MONTH_NUMBER = Literal("0") + NON_ZERO_DIGIT | Literal("1") + CharacterClass(CharacterRange("0", "2"))
+MONTH_NUMBER: Final = Literal("0") + NON_ZERO_DIGIT | Literal("1") + CharacterClass(CharacterRange("0", "2"))
 """Regex expression matching a two-digit month number.
 
 Init Params:

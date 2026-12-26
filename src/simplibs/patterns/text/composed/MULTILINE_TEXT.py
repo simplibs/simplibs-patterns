@@ -1,10 +1,10 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.literals import NEWLINE
-# Patterns
-from simplibs.patterns.text.pure.LINE import LINE
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, NEWLINE
+# Outers
+from ..pure.LINE import LINE
 
 
-MULTILINE_TEXT = LINE + ONE_OR_MORE(NEWLINE + LINE)
+MULTILINE_TEXT: Final = LINE + ONE_OR_MORE(NEWLINE + LINE)
 """Regex expression matching text spanning two or more lines.
 
 Init Params:

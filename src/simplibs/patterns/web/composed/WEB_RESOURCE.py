@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.web.composed.URL import URL
+from typing import Final
+# Inners
+from .URL import URL
 
 
-WEB_RESOURCE = URL
+WEB_RESOURCE: Final = URL
 """Regex expression matching a web resource.
 
 Init Params:

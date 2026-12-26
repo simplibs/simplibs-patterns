@@ -1,11 +1,12 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import COLON, SPACE
-from simplibs.patterns.communication.pure.EMAIL_HEADER_NAME import EMAIL_HEADER_NAME
-from simplibs.patterns.communication.pure.EMAIL_HEADER_VALUE import EMAIL_HEADER_VALUE
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import COLON, SPACE
+from ..pure.EMAIL_HEADER_NAME import EMAIL_HEADER_NAME
+from ..pure.EMAIL_HEADER_VALUE import EMAIL_HEADER_VALUE
 
 
-EMAIL_HEADER = EMAIL_HEADER_NAME + COLON + ZERO_OR_MORE(SPACE) + EMAIL_HEADER_VALUE
+EMAIL_HEADER: Final = EMAIL_HEADER_NAME + COLON + ZERO_OR_MORE(SPACE) + EMAIL_HEADER_VALUE
 """Regex expression matching an email header line.
 
 Init Params:

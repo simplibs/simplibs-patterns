@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.characters.pure.PUNCTUATION import PUNCTUATION
-from simplibs.patterns.characters.pure.SYMBOL import SYMBOL
+from typing import Final
+# Outers
+from ..pure.PUNCTUATION import PUNCTUATION
+from ..pure.SYMBOL import SYMBOL
 
 
-SPECIAL_CHARACTER = PUNCTUATION | SYMBOL
+SPECIAL_CHARACTER: Final = PUNCTUATION | SYMBOL
 """Regex expression matching a single punctuation or symbol character.
 
 Init Params:

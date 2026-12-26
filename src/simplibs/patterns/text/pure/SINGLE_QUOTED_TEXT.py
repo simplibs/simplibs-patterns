@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import SINGLE_QUOTE
+from typing import Final
+from simplibs.regex import CharacterClass, ZERO_OR_MORE
+# Outers
+from ...characters import SINGLE_QUOTE
 
 
-SINGLE_QUOTED_TEXT = SINGLE_QUOTE + ZERO_OR_MORE(CharacterClass(SINGLE_QUOTE, negate=True)) + SINGLE_QUOTE
+SINGLE_QUOTED_TEXT: Final = SINGLE_QUOTE + ZERO_OR_MORE(CharacterClass(SINGLE_QUOTE, negate=True)) + SINGLE_QUOTE
 """Regex expression matching text in single quotes.
 
 Init Params:

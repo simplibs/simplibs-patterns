@@ -1,11 +1,11 @@
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import OPTIONAL
-# Patterns
-from simplibs.patterns.characters import DOT, SPACE
-from simplibs.patterns.numbers import INTEGER
+from typing import Final
+from simplibs.regex import Literal, OPTIONAL
+# Outers
+from ...characters import DOT, SPACE
+from ...numbers import INTEGER
 
 
-PO_BOX = Literal("P") + OPTIONAL(DOT) + Literal("O") + OPTIONAL(DOT) + SPACE + Literal("Box") + SPACE + INTEGER
+PO_BOX: Final = Literal("P") + OPTIONAL(DOT) + Literal("O") + OPTIONAL(DOT) + SPACE + Literal("Box") + SPACE + INTEGER
 """Regex expression matching a P.O. box line.
 
 Init Params:

@@ -1,9 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import SLASH
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
+from typing import Final
+# Outers
+from ...characters import SLASH
+# Inners
+from .INTEGER import INTEGER
 
 
-FRACTION = INTEGER + SLASH + INTEGER
+FRACTION: Final = INTEGER + SLASH + INTEGER
 """Regex expression matching a fraction written with a slash.
 
 Init Params:

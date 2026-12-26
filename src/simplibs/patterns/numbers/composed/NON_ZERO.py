@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.numbers.custom.NEGATIVE import NEGATIVE
-from simplibs.patterns.numbers.custom.POSITIVE import POSITIVE
+from typing import Final
+# Outers
+from ..custom.NEGATIVE import NEGATIVE
+from ..custom.POSITIVE import POSITIVE
 
 
-NON_ZERO = POSITIVE | NEGATIVE
+NON_ZERO: Final = POSITIVE | NEGATIVE
 """Regex expression matching an integer different from zero.
 
 Init Params:

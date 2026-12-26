@@ -1,9 +1,11 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.containers.Repeat import RepeatMode
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.lookaround import LOOKAHEAD
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
+from simplibs.regex import (
+    Regex,
+    Literal,
+    RepeatMode,
+    ANY,
+    LOOKAHEAD,
+    ONE_OR_MORE,
+)
 
 
 def TEXT_BEFORE(text: str) -> Regex:

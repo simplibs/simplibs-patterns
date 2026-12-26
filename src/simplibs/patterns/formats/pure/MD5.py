@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
+from typing import Final
+from simplibs.regex import EXACTLY, HEX_DIGIT
 
 
-MD5 = EXACTLY(HEX_DIGIT, 32)
+MD5: Final = EXACTLY(HEX_DIGIT, 32)
 """Regex expression matching an MD5 digest in hex.
 
 Init Params:

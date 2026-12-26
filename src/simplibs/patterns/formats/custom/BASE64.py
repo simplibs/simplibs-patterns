@@ -1,8 +1,13 @@
-from simplibs.regex.presets.groups import NON_CAPTURING
-from simplibs.regex.presets.quantifiers import EXACTLY, ONE_OR_MORE, OPTIONAL
-# Patterns
-from simplibs.patterns.characters import EQUALS
-from simplibs.patterns.formats.pure.BASE64_CHARACTER import BASE64_CHARACTER
+from typing import Final
+from simplibs.regex import (
+    NON_CAPTURING,
+    EXACTLY,
+    ONE_OR_MORE,
+    OPTIONAL,
+)
+# Outers
+from ...characters import EQUALS
+from ..pure.BASE64_CHARACTER import BASE64_CHARACTER
 
 
 _TAIL = (
@@ -10,7 +15,7 @@ _TAIL = (
     | EXACTLY(BASE64_CHARACTER, 3) + EQUALS
 )
 
-BASE64 = ONE_OR_MORE(NON_CAPTURING(EXACTLY(BASE64_CHARACTER, 4))) + OPTIONAL(_TAIL) | _TAIL
+BASE64: Final = ONE_OR_MORE(NON_CAPTURING(EXACTLY(BASE64_CHARACTER, 4))) + OPTIONAL(_TAIL) | _TAIL
 """Regex expression matching a padded Base64 string.
 
 Init Params:

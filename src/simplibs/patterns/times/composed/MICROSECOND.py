@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import DIGIT_NUMBER
+from typing import Final
+# Outers
+from ...numbers import DIGIT_NUMBER
 
 
-MICROSECOND = DIGIT_NUMBER(6)
+MICROSECOND: Final = DIGIT_NUMBER(6)
 """Regex expression matching six digits of microseconds.
 
 Init Params:

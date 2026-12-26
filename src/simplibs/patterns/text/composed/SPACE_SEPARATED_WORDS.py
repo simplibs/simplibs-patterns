@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import SPACE
-from simplibs.patterns.text.pure.WORD import WORD
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import SPACE
+from ..pure.WORD import WORD
 
 
-SPACE_SEPARATED_WORDS = WORD + ZERO_OR_MORE(SPACE + WORD)
+SPACE_SEPARATED_WORDS: Final = WORD + ZERO_OR_MORE(SPACE + WORD)
 """Regex expression matching words separated by exactly one space.
 
 Init Params:

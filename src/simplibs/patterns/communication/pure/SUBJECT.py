@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.text import NON_EMPTY_TEXT
+from typing import Final
+# Outers
+from ...text import NON_EMPTY_TEXT
 
 
-SUBJECT = NON_EMPTY_TEXT
+SUBJECT: Final = NON_EMPTY_TEXT
 """Regex expression matching a message subject.
 
 Init Params:

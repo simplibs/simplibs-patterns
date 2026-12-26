@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.0] - 2026-12-26
+
+First stable release. Public names and what they accept now follow semantic versioning.
+
+### 🔄 Changed
+
+* `OPERATOR` is now a factory, `OPERATOR(language)`, with one operator set for Python and one for JavaScript.
+* `PHONE_NUMBER` requires 7 to 20 digits, with at most three separators between two of them.
+* `EMAIL_LOCAL_PART` and the terms built on it refuse a leading, trailing or doubled dot.
+* `COOKIE_VALUE`, `URL_USERINFO`, `QUERY_PARAMETER` and the terms built on them accept ASCII only.
+* `STRING_LITERAL(Language.PYTHON)` matches triple-quoted strings; `COMMENT(Language.JAVASCRIPT)` matches block comments.
+* `IMPORT` matches `import a, b` and the JavaScript default-plus-named and default-plus-namespace forms.
+* `KEYWORD(Language.JAVASCRIPT)` includes `enum`, `false`, `null` and `true`.
+* A language factory or a composing factory refuses a wrong argument with a `ParamError`; so does `DIGIT_NUMBER(0)`.
+
+### ✨ Added
+
+* `SimplibsPatternsError`, the mark of every exception raised by the library.
+* Error names: `PATTERNS_REGEX_ARGUMENT_INVALID_ERROR`, `PATTERNS_LANGUAGE_INVALID_ERROR`, `PATTERNS_DIGIT_COUNT_ZERO_ERROR`
+* `__all__` in every domain.
+
+### 🐛 Fixed
+
+* `search` no longer returns a shortened match for `IPV6_ADDRESS`, `IP_ADDRESS`, `NON_NEGATIVE`, `NON_POSITIVE`, `HOST`, `URL_HOST` and the URL terms.
+* `TEXT_BETWEEN` can no longer join two enclosed parts under `fullmatch`.
+
+### 📋 Improved
+
+* One test file per source file, with 100 % coverage of lines and branches.
+* The helper READMEs are brought in line with the docstrings; the reference of the presets is now the one of `simplibs-regex`.
+
+### 🔗 Dependencies
+
+* `simplibs-exception>=1.5.0` — the error cards
+* `simplibs-regex>=1.0.0` — the objects the terms are built from
+
+---
+
 ## [0.1.0] - 2026-10-01
 
 ### ✨ Added
@@ -35,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 #### Documentation
 
-* A main `README.md` and one detailed reference per domain (`README_PATTERNS_<DOMAIN>.md`) with a table of contents and one identical card per term.
+* A main `README.md` and one detailed reference per domain (`docs/README_PATTERNS_*.md`) with a table of contents and one identical card per term.
 
 ### 📋 Improved
 

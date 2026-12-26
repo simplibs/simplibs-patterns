@@ -1,10 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import EQUALS
-from simplibs.patterns.web.pure.COOKIE_NAME import COOKIE_NAME
-from simplibs.patterns.web.pure.COOKIE_VALUE import COOKIE_VALUE
+from typing import Final
+# Outers
+from ...characters import EQUALS
+from ..pure.COOKIE_NAME import COOKIE_NAME
+from ..pure.COOKIE_VALUE import COOKIE_VALUE
 
 
-COOKIE = COOKIE_NAME + EQUALS + COOKIE_VALUE
+COOKIE: Final = COOKIE_NAME + EQUALS + COOKIE_VALUE
 """Regex expression matching a cookie pair.
 
 Init Params:
@@ -12,7 +13,7 @@ Init Params:
 
 Pattern:
     A `COOKIE_NAME`, `=` and a `COOKIE_VALUE`.
-    Equivalent regex: `[a-zA-Z0-9!#$%&'*+\\-.\\^_`|~]+=[\\w\\-.~%+/=:]*`
+    Equivalent regex: `[a-zA-Z0-9!#$%&'*+\\-.\\^_`|~]+=[a-zA-Z0-9_\\-.~%+/=:]*`
 
 Example:
     COOKIE

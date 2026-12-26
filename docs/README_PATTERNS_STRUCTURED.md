@@ -34,7 +34,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`SPACE_SEPARATED_LIST`](#space_separated_list)
 - [`TAB_SEPARATED_LIST`](#tab_separated_list)
 
-[⬅️ Back to main README](../README.md#-structured--15-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -145,13 +147,11 @@ Build a regex expression matching one or more consecutive items without separato
 **Pattern:**
 `item` repeated one or more times.
 
-**Example usage:**
-```python
+Example:
 pattern = SEQUENCE_OF(Literal("ab"))
 # Regex: (?:ab)+
 # Matches: "ab", "ababab"
 # Does not match: "", "aba"
-```
 
 [▲ Back to top](#-table-of-contents)
 
@@ -417,4 +417,15 @@ TAB_SEPARATED_LIST
 
 ---
 
-[⬅️ Back to main README](../README.md#-structured--15-terms)
+## Errors of this package
+
+| Error name | Card | Wraps | Raised by | When |
+|---|---|---|---|---|
+| `PATTERNS_REGEX_ARGUMENT_INVALID_ERROR` | `ParamError` | `TypeError` | `DELIMITED_BY`, `LIST_OF`, `SEQUENCE_OF`, `PAIR_OF`, `WRAPPED_BY` | An argument that has to be a regex expression is something else |
+
+Every card is also a `SimplibsPatternsError`. Other wrong values are refused by `simplibs-regex`
+with its own cards (`SimplibsRegexError`).
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

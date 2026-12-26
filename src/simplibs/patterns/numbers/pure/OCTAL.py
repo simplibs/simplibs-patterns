@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import OCTAL_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, Literal, ONE_OR_MORE
+# Outers
+from ...characters import OCTAL_DIGIT
 
 
-OCTAL = Literal("0") + CharacterClass(Literal("o"), Literal("O")) + ONE_OR_MORE(OCTAL_DIGIT)
+OCTAL: Final = Literal("0") + CharacterClass(Literal("o"), Literal("O")) + ONE_OR_MORE(OCTAL_DIGIT)
 """Regex expression matching an octal number literal.
 
 Init Params:

@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
 
 
-BRACE = CharacterClass(Literal("{"), Literal("}"))
+BRACE: Final = CharacterClass(Literal("{"), Literal("}"))
 """Regex expression matching a single curly brace.
 
 Init Params:

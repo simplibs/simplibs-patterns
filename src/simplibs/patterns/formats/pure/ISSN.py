@@ -1,12 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import EXACTLY
-# Patterns
-from simplibs.patterns.characters import DASH, DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    EXACTLY,
+)
+# Outers
+from ...characters import DASH, DECIMAL_DIGIT
 
 
-ISSN = EXACTLY(DECIMAL_DIGIT, 4) + DASH + EXACTLY(DECIMAL_DIGIT, 3) + CharacterClass(CharacterRange("0", "9"), Literal("X"), Literal("x"))
+ISSN: Final = EXACTLY(DECIMAL_DIGIT, 4) + DASH + EXACTLY(DECIMAL_DIGIT, 3) + CharacterClass(CharacterRange("0", "9"), Literal("X"), Literal("x"))
 """Regex expression matching an ISSN.
 
 Init Params:

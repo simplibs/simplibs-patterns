@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.dates.pure.ISO_DATE import ISO_DATE
+from typing import Final
+# Inners
+from .ISO_DATE import ISO_DATE
 
 
-CALENDAR_DATE = ISO_DATE
+CALENDAR_DATE: Final = ISO_DATE
 """Regex expression matching a calendar date.
 
 Init Params:

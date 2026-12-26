@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import COMMA
-from simplibs.patterns.text.pure.WORD import WORD
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import COMMA
+from ..pure.WORD import WORD
 
 
-COMMA_SEPARATED_TEXT = WORD + ZERO_OR_MORE(COMMA + WORD)
+COMMA_SEPARATED_TEXT: Final = WORD + ZERO_OR_MORE(COMMA + WORD)
 """Regex expression matching words separated by commas.
 
 Init Params:

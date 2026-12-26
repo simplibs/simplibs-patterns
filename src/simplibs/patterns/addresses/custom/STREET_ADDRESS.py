@@ -1,11 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.lookaround import LOOKAHEAD
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE, ZERO_OR_MORE
-from simplibs.regex.presets.character_types import DIGIT
-from simplibs.regex.presets.character_types import WORD_CHARACTER
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    ANY,
+    LOOKAHEAD,
+    ONE_OR_MORE,
+    ZERO_OR_MORE,
+    DIGIT,
+    WORD_CHARACTER,
+)
+# Outers
+from ...characters import (
     COMMA,
     DASH,
     DOT,
@@ -16,7 +20,7 @@ from simplibs.patterns.characters import (
 )
 
 
-STREET_ADDRESS = LOOKAHEAD(ZERO_OR_MORE(ANY) + DIGIT) + LOOKAHEAD(ZERO_OR_MORE(ANY) + UNICODE_LETTER) + ONE_OR_MORE(CharacterClass(WORD_CHARACTER, SPACE, DOT, COMMA, SINGLE_QUOTE, DASH, SLASH))
+STREET_ADDRESS: Final = LOOKAHEAD(ZERO_OR_MORE(ANY) + DIGIT) + LOOKAHEAD(ZERO_OR_MORE(ANY) + UNICODE_LETTER) + ONE_OR_MORE(CharacterClass(WORD_CHARACTER, SPACE, DOT, COMMA, SINGLE_QUOTE, DASH, SLASH))
 """Regex expression matching a street address line in a lenient form.
 
 Init Params:

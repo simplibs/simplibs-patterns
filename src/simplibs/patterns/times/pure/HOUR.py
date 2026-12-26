@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import HOUR_NUMBER
+from typing import Final
+# Outers
+from ...numbers import HOUR_NUMBER
 
 
-HOUR = HOUR_NUMBER
+HOUR: Final = HOUR_NUMBER
 """Regex expression matching a two-digit hour (00–23).
 
 Init Params:

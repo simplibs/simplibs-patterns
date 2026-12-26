@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.characters import AT_SIGN
-from simplibs.patterns.identifiers import IDENTIFIER
+from typing import Final
+# Outers
+from ...characters import AT_SIGN
+from ...identifiers import IDENTIFIER
 
 
-USER_HANDLE = AT_SIGN + IDENTIFIER
+USER_HANDLE: Final = AT_SIGN + IDENTIFIER
 """Regex expression matching a user handle such as @name.
 
 Init Params:

@@ -39,7 +39,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`WEEKDAY_NAME`](#weekday_name)
 - [`WEEKDAY_ABBREVIATION`](#weekday_abbreviation)
 
-[⬅️ Back to main README](../README.md#-dates--20-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -544,4 +546,10 @@ WEEKDAY_ABBREVIATION
 
 ---
 
-[⬅️ Back to main README](../README.md#-dates--20-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

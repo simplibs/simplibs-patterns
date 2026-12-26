@@ -1,8 +1,8 @@
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
+from typing import Final
+from simplibs.regex import ANY, ONE_OR_MORE
 
 
-NON_EMPTY_TEXT = ONE_OR_MORE(ANY)
+NON_EMPTY_TEXT: Final = ONE_OR_MORE(ANY)
 """Regex expression matching one or more characters.
 
 Init Params:

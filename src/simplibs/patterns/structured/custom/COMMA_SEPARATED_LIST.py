@@ -1,11 +1,11 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import COMMA
-from simplibs.patterns.structured.composed.LIST_OF import LIST_OF
+from typing import Final
+from simplibs.regex import CharacterClass, ONE_OR_MORE
+# Outers
+from ...characters import COMMA
+from ..composed.LIST_OF import LIST_OF
 
 
-COMMA_SEPARATED_LIST = LIST_OF(ONE_OR_MORE(CharacterClass(COMMA, negate=True)), COMMA)
+COMMA_SEPARATED_LIST: Final = LIST_OF(ONE_OR_MORE(CharacterClass(COMMA, negate=True)), COMMA)
 """Regex expression matching a list of items separated by a comma.
 
 Init Params:

@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-WEEKDAY_NAME = Literal("Monday") | Literal("Tuesday") | Literal("Wednesday") | Literal("Thursday") | Literal("Friday") | Literal("Saturday") | Literal("Sunday")
+WEEKDAY_NAME: Final = Literal("Monday") | Literal("Tuesday") | Literal("Wednesday") | Literal("Thursday") | Literal("Friday") | Literal("Saturday") | Literal("Sunday")
 """Regex expression matching an English weekday name.
 
 Init Params:

@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, DOT
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
+# Outers
+from ...characters import DECIMAL_DIGIT, DOT
 
 
-HTTP_VERSION = Literal("HTTP/") + (DECIMAL_DIGIT + DOT + DECIMAL_DIGIT | CharacterClass(Literal("2"), Literal("3")))
+HTTP_VERSION: Final = Literal("HTTP/") + (DECIMAL_DIGIT + DOT + DECIMAL_DIGIT | CharacterClass(Literal("2"), Literal("3")))
 """Regex expression matching an HTTP version.
 
 Init Params:

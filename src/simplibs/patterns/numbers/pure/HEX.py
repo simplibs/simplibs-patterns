@@ -1,10 +1,13 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_classes import HEX_DIGIT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    Literal,
+    ONE_OR_MORE,
+    HEX_DIGIT,
+)
 
 
-HEX = Literal("0") + CharacterClass(Literal("x"), Literal("X")) + ONE_OR_MORE(HEX_DIGIT)
+HEX: Final = Literal("0") + CharacterClass(Literal("x"), Literal("X")) + ONE_OR_MORE(HEX_DIGIT)
 """Regex expression matching a hexadecimal number literal.
 
 Init Params:

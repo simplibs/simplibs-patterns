@@ -1,9 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
+from typing import Final
+from simplibs.regex import CharacterClass, Literal, ZERO_OR_MORE
 
 
-BRACKETED_TEXT = Literal("[") + ZERO_OR_MORE(CharacterClass(Literal("["), Literal("]"), negate=True)) + Literal("]")
+BRACKETED_TEXT: Final = Literal("[") + ZERO_OR_MORE(CharacterClass(Literal("["), Literal("]"), negate=True)) + Literal("]")
 """Regex expression matching text in square brackets.
 
 Init Params:

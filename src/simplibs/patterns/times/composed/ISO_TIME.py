@@ -1,11 +1,13 @@
-from simplibs.regex.presets.quantifiers import OPTIONAL
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.numbers import INTEGER
-from simplibs.patterns.times.composed.TIME_WITH_SECONDS import TIME_WITH_SECONDS
+from typing import Final
+from simplibs.regex import OPTIONAL
+# Outers
+from ...characters import DOT
+from ...numbers import INTEGER
+# Inners
+from .TIME_WITH_SECONDS import TIME_WITH_SECONDS
 
 
-ISO_TIME = TIME_WITH_SECONDS + OPTIONAL(DOT + INTEGER)
+ISO_TIME: Final = TIME_WITH_SECONDS + OPTIONAL(DOT + INTEGER)
 """Regex expression matching a time in ISO 8601 form.
 
 Init Params:

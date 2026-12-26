@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-PM = Literal("PM")
+PM: Final = Literal("PM")
 """Regex expression matching the PM marker.
 
 Init Params:

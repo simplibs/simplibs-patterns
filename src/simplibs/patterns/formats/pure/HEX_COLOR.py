@@ -1,10 +1,10 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
-# Patterns
-from simplibs.patterns.characters import HASH_SIGN
+from typing import Final
+from simplibs.regex import EXACTLY, HEX_DIGIT
+# Outers
+from ...characters import HASH_SIGN
 
 
-HEX_COLOR = HASH_SIGN + (EXACTLY(HEX_DIGIT, 6) | EXACTLY(HEX_DIGIT, 3))
+HEX_COLOR: Final = HASH_SIGN + (EXACTLY(HEX_DIGIT, 6) | EXACTLY(HEX_DIGIT, 3))
 """Regex expression matching a CSS hex color.
 
 Init Params:

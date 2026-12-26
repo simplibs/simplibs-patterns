@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-MINUTE_NUMBER = CharacterClass(CharacterRange("0", "5")) + DECIMAL_DIGIT
+MINUTE_NUMBER: Final = CharacterClass(CharacterRange("0", "5")) + DECIMAL_DIGIT
 """Regex expression matching a two-digit minute.
 
 Init Params:

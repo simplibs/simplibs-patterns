@@ -1,7 +1,9 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
+from simplibs.regex import (
+    Regex,
+    Literal,
+    ANY,
+    ZERO_OR_MORE,
+)
 
 
 def SUFFIXED_TEXT(suffix: str) -> Regex:

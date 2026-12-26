@@ -1,7 +1,8 @@
-from simplibs.regex.presets.any_character import ANY
+from typing import Final
+from simplibs.regex import ANY
 
 
-CHARACTER = ANY
+CHARACTER: Final = ANY
 """Regex expression matching a single character.
 
 Init Params:

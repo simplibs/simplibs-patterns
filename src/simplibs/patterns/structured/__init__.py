@@ -17,6 +17,27 @@ from .custom.SEMICOLON_SEPARATED_LIST import SEMICOLON_SEPARATED_LIST
 from .custom.SPACE_SEPARATED_LIST import SPACE_SEPARATED_LIST
 from .custom.TAB_SEPARATED_LIST import TAB_SEPARATED_LIST
 
+__all__ = [
+    # pure
+    "OPENING_DELIMITER",
+    "CLOSING_DELIMITER",
+    # composed
+    "DELIMITED_BY",
+    "LIST_OF",
+    "SEQUENCE_OF",
+    "PAIR_OF",
+    "WRAPPED_BY",
+    "KEY_VALUE_PAIR",
+    "KEY_VALUE",
+    # custom
+    "SEPARATOR",
+    "DELIMITER",
+    "COMMA_SEPARATED_LIST",
+    "SEMICOLON_SEPARATED_LIST",
+    "SPACE_SEPARATED_LIST",
+    "TAB_SEPARATED_LIST",
+]
+
 
 _DESIGN_NOTES = """
 # Structured Patterns Sub-Package
@@ -46,4 +67,10 @@ Building blocks for structured text — lists, pairs, delimited and wrapped item
 | `SEMICOLON_SEPARATED_LIST` | Regex Expression | A list of items separated by a semicolon.                           |
 | `SPACE_SEPARATED_LIST`     | Regex Expression | A list of items separated by a space.                               |
 | `TAB_SEPARATED_LIST`       | Regex Expression | A list of items separated by a tab.                                 |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

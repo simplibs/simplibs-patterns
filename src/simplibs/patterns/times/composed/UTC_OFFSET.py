@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.times.composed.TIMEZONE_OFFSET import TIMEZONE_OFFSET
+from typing import Final
+# Inners
+from .TIMEZONE_OFFSET import TIMEZONE_OFFSET
 
 
-UTC_OFFSET = TIMEZONE_OFFSET
+UTC_OFFSET: Final = TIMEZONE_OFFSET
 """Regex expression matching a UTC offset.
 
 Init Params:

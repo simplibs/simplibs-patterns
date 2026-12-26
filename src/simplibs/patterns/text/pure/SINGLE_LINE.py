@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.text.pure.LINE import LINE
+from typing import Final
+# Inners
+from .LINE import LINE
 
 
-SINGLE_LINE = LINE
+SINGLE_LINE: Final = LINE
 """Regex expression matching a single line of text.
 
 Init Params:

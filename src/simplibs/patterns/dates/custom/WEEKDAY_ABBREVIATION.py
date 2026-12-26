@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-WEEKDAY_ABBREVIATION = Literal("Mon") | Literal("Tue") | Literal("Wed") | Literal("Thu") | Literal("Fri") | Literal("Sat") | Literal("Sun")
+WEEKDAY_ABBREVIATION: Final = Literal("Mon") | Literal("Tue") | Literal("Wed") | Literal("Thu") | Literal("Fri") | Literal("Sat") | Literal("Sun")
 """Regex expression matching a three-letter English weekday abbreviation.
 
 Init Params:

@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_classes import LOWERCASE_LETTER
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, LOWERCASE_LETTER
 
 
-LOWERCASE_TEXT = ONE_OR_MORE(LOWERCASE_LETTER)
+LOWERCASE_TEXT: Final = ONE_OR_MORE(LOWERCASE_LETTER)
 """Regex expression matching text made only of lowercase ASCII letters.
 
 Init Params:

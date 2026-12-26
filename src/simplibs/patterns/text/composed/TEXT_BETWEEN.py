@@ -1,8 +1,10 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.containers.Repeat import RepeatMode
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
+from simplibs.regex import (
+    Regex,
+    Literal,
+    NEGATIVE_LOOKAHEAD,
+    ANY,
+    ZERO_OR_MORE,
+)
 
 
 def TEXT_BETWEEN(opening: str, closing: str) -> Regex:
@@ -14,18 +16,27 @@ def TEXT_BETWEEN(opening: str, closing: str) -> Regex:
 
     Pattern:
         1. The literal `opening`.
-        2. As few characters as possible (lazy).
+        2. Any characters that do not begin the `closing` string.
         3. The literal `closing`.
 
     Notes:
-        Lazy: takes the nearest closing string, so `a <b> c <d>` yields `<b>`, not everything up to the last `>`.
+        Takes the nearest closing string, so `a <b> c <d>` yields `<b>`, not everything up to the last `>`.
         The delimiters are part of the match.
 
     Example:
         pattern = TEXT_BETWEEN("<", ">")
-        # Regex: <.*?>
+        # Regex: <(?:(?!>).)*>
         # Finds "<b>" in "a <b> c <d>"
         # No match in: "no brackets"
     """
-    return Literal(opening) + ZERO_OR_MORE(ANY, mode=RepeatMode.LAZY) + Literal(closing)
+    # The lookahead keeps `closing` out of the body, so `fullmatch` cannot join two enclosed parts into one
+    return Literal(opening) + ZERO_OR_MORE(NEGATIVE_LOOKAHEAD(Literal(closing)) + ANY) + Literal(closing)
 
+
+_DESIGN_NOTES = """
+# TEXT_BETWEEN — a Body Without the Closing String
+
+## Purpose
+Text between two markers. A lazy `.*?` finds the same with `search`, but `fullmatch` would stretch
+it over `<a> x <b>`.
+"""

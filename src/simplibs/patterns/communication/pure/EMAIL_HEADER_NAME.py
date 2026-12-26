@@ -1,9 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, ONE_OR_MORE
 
 
-EMAIL_HEADER_NAME = ONE_OR_MORE(CharacterClass(CharacterRange("!", "9"), CharacterRange(";", "~")))
+EMAIL_HEADER_NAME: Final = ONE_OR_MORE(CharacterClass(CharacterRange("!", "9"), CharacterRange(";", "~")))
 """Regex expression matching an email header field name.
 
 Init Params:

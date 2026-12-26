@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-DASH = Literal("-")
+DASH: Final = Literal("-")
 """Regex expression matching the dash (hyphen-minus) character.
 
 Init Params:

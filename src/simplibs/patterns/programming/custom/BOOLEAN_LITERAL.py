@@ -1,7 +1,8 @@
-from simplibs.regex.base_class import Regex
-# Patterns
-from simplibs.patterns.text import WHOLE_WORD
-from simplibs.patterns.programming.enums.Language import Language
+from simplibs.regex import Regex
+# Outers
+from ...text import WHOLE_WORD
+from ..enums.Language import Language
+from .._validations import validate_language
 
 
 _BOOLEAN_LITERALS = {
@@ -24,5 +25,10 @@ def BOOLEAN_LITERAL(language: Language) -> Regex:
         # Finds "True" in "flag = True"
         # No match in: "flag = true", "Truely"
     """
+
+    # 1. Only a Language member selects a table
+    validate_language(language)
+
+    # 2. The expression of the chosen language
     return _BOOLEAN_LITERALS[language]
 

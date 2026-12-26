@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.times.pure.HOUR import HOUR
-from simplibs.patterns.times.pure.MINUTE import MINUTE
+from typing import Final
+# Inners
+from .HOUR import HOUR
+from .MINUTE import MINUTE
 
 
-COMPACT_TIME = HOUR + MINUTE
+COMPACT_TIME: Final = HOUR + MINUTE
 """Regex expression matching a time written without separators.
 
 Init Params:

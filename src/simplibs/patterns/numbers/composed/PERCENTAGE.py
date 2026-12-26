@@ -1,9 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import PERCENT
-from simplibs.patterns.numbers.composed.NUMBER import NUMBER
+from typing import Final
+# Outers
+from ...characters import PERCENT
+# Inners
+from .NUMBER import NUMBER
 
 
-PERCENTAGE = NUMBER + PERCENT
+PERCENTAGE: Final = NUMBER + PERCENT
 """Regex expression matching a number followed by a percent sign.
 
 Init Params:

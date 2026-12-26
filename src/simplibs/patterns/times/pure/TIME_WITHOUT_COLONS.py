@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.times.pure.COMPACT_TIME import COMPACT_TIME
+from typing import Final
+# Inners
+from .COMPACT_TIME import COMPACT_TIME
 
 
-TIME_WITHOUT_COLONS = COMPACT_TIME
+TIME_WITHOUT_COLONS: Final = COMPACT_TIME
 """Regex expression matching a time written without colons.
 
 Init Params:

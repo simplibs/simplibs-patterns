@@ -1,7 +1,7 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import CharacterClass, ZERO_OR_MORE
+# Outers
+from ...characters import (
     DASH,
     DOT,
     SINGLE_QUOTE,
@@ -10,7 +10,7 @@ from simplibs.patterns.characters import (
 )
 
 
-DISPLAY_NAME = UNICODE_LETTER + ZERO_OR_MORE(UNICODE_LETTER | CharacterClass(SPACE, DOT, SINGLE_QUOTE, DASH))
+DISPLAY_NAME: Final = UNICODE_LETTER + ZERO_OR_MORE(UNICODE_LETTER | CharacterClass(SPACE, DOT, SINGLE_QUOTE, DASH))
 """Regex expression matching a person's display name.
 
 Init Params:

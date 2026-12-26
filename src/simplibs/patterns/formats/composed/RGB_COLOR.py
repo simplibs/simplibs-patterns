@@ -1,11 +1,11 @@
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import EXACTLY, ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import COMMA, SPACE
-from simplibs.patterns.numbers import ZERO_TO_TWO_HUNDRED_FIFTY_FIVE
+from typing import Final
+from simplibs.regex import Literal, EXACTLY, ZERO_OR_MORE
+# Outers
+from ...characters import COMMA, SPACE
+from ...numbers import ZERO_TO_TWO_HUNDRED_FIFTY_FIVE
 
 
-RGB_COLOR = Literal("rgb(") + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE + EXACTLY(COMMA + ZERO_OR_MORE(SPACE) + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE, 2) + Literal(")")
+RGB_COLOR: Final = Literal("rgb(") + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE + EXACTLY(COMMA + ZERO_OR_MORE(SPACE) + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE, 2) + Literal(")")
 """Regex expression matching a CSS rgb() color.
 
 Init Params:

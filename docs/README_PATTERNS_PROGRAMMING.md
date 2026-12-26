@@ -1,8 +1,8 @@
 # 💻 `patterns/programming` — Detailed Reference
 
-Source-code constructs that depend on the language — comments, strings, keywords, imports, literals — selected with a `Language` enum, plus a few language-neutral terms.
+Source-code constructs that depend on the language — comments, strings, keywords, imports, literals — selected with a `Language` enum, plus a language-neutral numeric literal.
 
-Every card below is the term's full docstring. Terms are grouped by how they are defined: **pure** (a named concept), **composed** (built from other terms, or a parametrized factory) and **custom** (needed a semantic decision — read its notes).
+Every card below is the term's full docstring. Terms are grouped by how they are defined: **composed** (built from other terms, or a parametrized factory) and **custom** (needed a semantic decision — read its notes).
 
 All expressions are `simplibs.regex` objects: combine them with `+` (sequence) and `|` (alternation), wrap them with the presets (`ONE_OR_MORE`, `NAMED_GROUP`, …) and compile with `RegexPattern`.
 
@@ -10,16 +10,13 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 
 ## 🧭 Table of Contents
 
-**pure**:
-
-- [`OPERATOR`](#operator)
-
 **composed**:
 
 - [`NUMBER_LITERAL`](#number_literal)
 
 **custom**:
 
+- [`OPERATOR`](#operator)
 - [`COMMENT`](#comment)
 - [`STRING_LITERAL`](#string_literal)
 - [`BOOLEAN_LITERAL`](#boolean_literal)
@@ -31,32 +28,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 
 - [`Language`](#language)
 
-[⬅️ Back to main README](../README.md#-programming--9-terms)
+- [Errors of this package](#errors-of-this-package)
 
----
-
-### `OPERATOR`
-
-Regex expression matching a common operator shared by most languages.
-
-**Init Params:**
-*(no parameters)*
-
-**Pattern:**
-`==`, `!=`, `<=`, `>=` or one of `+ - * / = < >`; two-character operators are tried first.
-
-```regex
-==|!=|<=|>=|[+\-*/=<>]
-```
-
-**Example usage:**
-```python
-OPERATOR
-# Matches: "==", "!=", "<=", "+"
-# Does not match: "=>", "a", "!", ""
-```
-
-[▲ Back to top](#-table-of-contents)
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -89,20 +63,49 @@ NUMBER_LITERAL
 
 ---
 
+### `OPERATOR`
+
+Build a regex expression matching a symbolic operator of the given language.
+
+**Init Params:**
+* `language` (*Language*): The programming language whose operators are used.
+
+**Pattern:**
+Arithmetic, comparison, assignment, bitwise and (JavaScript) logical and optional-chaining
+operators, longest first.
+
+**Notes:**
+
+Word operators (`and`, `not`, `in`, `typeof` ...) are keywords, see `KEYWORD`.
+Punctuators such as `->`, `=>`, `.` and the ternary `? :` are not operators here.
+The context is not examined: an operator inside a string or a comment is found too.
+
+**Example usage:**
+```python
+pattern = OPERATOR(Language.JAVASCRIPT)
+# Matches: "===", "!==", "&&", "??=", "+"
+# Does not match: "=>", "a", "", "and"
+```
+
+[▲ Back to top](#-table-of-contents)
+
+---
+
 ### `COMMENT`
 
-Build a regex expression matching a single-line comment in the given language.
+Build a regex expression matching a comment in the given language.
 
 **Init Params:**
 * `language` (*Language*): The programming language whose comment syntax is used.
 
 **Pattern:**
-From the comment marker (`#` for Python, `//` for JavaScript) to the end of the line.
+Python: from `#` to the end of the line. JavaScript: from `//` to the end of the line, or a
+`/* ... */` block, which may span lines.
 
 **Notes:**
 
-A `#` or `//` inside a string literal is not distinguished from a real comment marker.
-Block comments (`/* ... */`) are not covered.
+A comment marker inside a string literal is not distinguished from a real one.
+Python docstrings are strings, see `STRING_LITERAL`.
 
 **Example usage:**
 ```python
@@ -124,16 +127,17 @@ Build a regex expression matching a string literal in the given language.
 * `language` (*Language*): The programming language whose string syntax is used.
 
 **Pattern:**
-A quoted string with backslash escapes: single or double quotes (Python), plus backticks (JavaScript).
+A quoted string with backslash escapes: single or double quotes, plus triple quotes (Python)
+or backticks (JavaScript).
 
 **Notes:**
 
-Single-line strings only; prefixes (f"", r"", b""), triple quotes and template-literal interpolation are not covered.
+Only triple-quoted and backtick strings may span lines. Prefixes (f, r, b) are not part of the match
+and template-literal interpolation is not examined.
 
 **Example usage:**
 ```python
 pattern = STRING_LITERAL(Language.PYTHON)
-# Regex: '(?:[^'\\n]|\\.)*'|"(?:[^"\\n]|\\.)*"
 # Finds "'hi'" in "x = 'hi'"
 # Finds '"a \" b"' in 'print("a \" b")'
 # No match in: "x = 1", "'open"
@@ -199,7 +203,8 @@ Any reserved word of the language, as a whole word.
 
 **Notes:**
 
-Hard keywords only. Soft keywords (Python `match`, `case`, `type`) and the literals `True` / `None` are not special-cased beyond the list.
+Reserved words, including the literals (`True`, `None`, `null` ...). Soft keywords (Python `match`, `case`, `type`)
+are not included.
 
 **Example usage:**
 ```python
@@ -221,12 +226,12 @@ Build a regex expression matching an import statement in the given language.
 * `language` (*Language*): The programming language whose import syntax is used.
 
 **Pattern:**
-Python: `import a.b [as c]` or `from a.b import x [as y], z` (relative dots and `*` allowed).
-JavaScript: `import x from "m"`, `import { a, b as c } from "m"`, `import * as ns from "m"` or `import "m"`.
+Python: `import a.b [as c], d` or `from a.b import x [as y], z` (relative dots and `*` allowed).
+JavaScript: `import x from "m"`, `import { a, b as c } from "m"`, `import * as ns from "m"`, `import x, { a } from "m"`, `import x, * as ns from "m"` or `import "m"`.
 
 **Notes:**
 
-Matches one statement on one line. Parenthesised multi-line Python imports and JavaScript default-plus-named forms (`import a, { b } from "m"`) are not covered.
+Matches one statement on one line. Parenthesised or multi-line imports are not covered.
 
 **Example usage:**
 ```python
@@ -243,18 +248,31 @@ pattern = IMPORT(Language.PYTHON)
 
 Programming language selector for language-dependent regex expressions.
 
-**Members:**
-* `PYTHON`
-* `JAVASCRIPT`
+Members:
+    PYTHON: The Python language.
+    JAVASCRIPT: The JavaScript language.
 
 **Example usage:**
 ```python
-COMMENT(Language.PYTHON)       # matches "# a comment"
-COMMENT(Language.JAVASCRIPT)   # matches "// a comment"
+COMMENT(Language.PYTHON)
+# Matches: "# a comment"
+COMMENT(Language.JAVASCRIPT)
+# Matches: "// a comment"
 ```
 
 [▲ Back to top](#-table-of-contents)
 
 ---
 
-[⬅️ Back to main README](../README.md#-programming--9-terms)
+## Errors of this package
+
+| Error name | Card | Wraps | Raised by | When |
+|---|---|---|---|---|
+| `PATTERNS_LANGUAGE_INVALID_ERROR` | `ParamError` | `TypeError` | every factory of this domain | `language` is not a `Language` member |
+
+Every card is also a `SimplibsPatternsError`. Other wrong values are refused by `simplibs-regex`
+with its own cards (`SimplibsRegexError`).
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

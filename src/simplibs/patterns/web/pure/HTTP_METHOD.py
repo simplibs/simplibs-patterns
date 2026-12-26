@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-HTTP_METHOD = Literal("GET") | Literal("POST") | Literal("PUT") | Literal("PATCH") | Literal("DELETE") | Literal("HEAD") | Literal("OPTIONS") | Literal("TRACE") | Literal("CONNECT")
+HTTP_METHOD: Final = Literal("GET") | Literal("POST") | Literal("PUT") | Literal("PATCH") | Literal("DELETE") | Literal("HEAD") | Literal("OPTIONS") | Literal("TRACE") | Literal("CONNECT")
 """Regex expression matching an HTTP request method.
 
 Init Params:

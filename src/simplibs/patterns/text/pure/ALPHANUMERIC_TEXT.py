@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_classes import ALPHANUMERIC
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, ALPHANUMERIC
 
 
-ALPHANUMERIC_TEXT = ONE_OR_MORE(ALPHANUMERIC)
+ALPHANUMERIC_TEXT: Final = ONE_OR_MORE(ALPHANUMERIC)
 """Regex expression matching text made only of ASCII letters and digits.
 
 Init Params:

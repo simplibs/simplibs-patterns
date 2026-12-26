@@ -40,6 +40,50 @@ from .custom.TEXT_UNTIL import TEXT_UNTIL
 from .custom.TEXT_AFTER import TEXT_AFTER
 from .custom.TEXT_BEFORE import TEXT_BEFORE
 
+__all__ = [
+    # pure
+    "EMPTY_TEXT",
+    "NON_EMPTY_TEXT",
+    "CHARACTER",
+    "CHARACTERS",
+    "WORD",
+    "SINGLE_WORD",
+    "LINE",
+    "SINGLE_LINE",
+    "WHITESPACE_TEXT",
+    "NON_WHITESPACE_TEXT",
+    "ALPHANUMERIC_TEXT",
+    "ALPHA_TEXT",
+    "DIGIT_TEXT",
+    "LOWERCASE_TEXT",
+    "UPPERCASE_TEXT",
+    "IDENTIFIER_LIKE_TEXT",
+    "SINGLE_QUOTED_TEXT",
+    "DOUBLE_QUOTED_TEXT",
+    "PARENTHESIZED_TEXT",
+    "BRACKETED_TEXT",
+    "BRACED_TEXT",
+    # composed
+    "QUOTED_TEXT",
+    "WORDS",
+    "SPACE_SEPARATED_WORDS",
+    "WORD_LIST",
+    "COMMA_SEPARATED_TEXT",
+    "MULTILINE_TEXT",
+    "WHOLE_WORD",
+    "TEXT_BETWEEN",
+    "PREFIXED_TEXT",
+    "SUFFIXED_TEXT",
+    "TEXT_OF_LENGTH",
+    "TEXT_OF_LENGTH_RANGE",
+    # custom
+    "MIXED_CASE_TEXT",
+    "CSV_LINE",
+    "TEXT_UNTIL",
+    "TEXT_AFTER",
+    "TEXT_BEFORE",
+]
+
 
 _DESIGN_NOTES = """
 # Text Patterns Sub-Package
@@ -92,4 +136,10 @@ Runs of text — words, lines, quoted and bracketed text, character-class texts,
 | `TEXT_UNTIL`            | Factory          | Builds all text up to (not including) the given text.    |
 | `TEXT_AFTER`            | Factory          | Builds the text that follows the given text.             |
 | `TEXT_BEFORE`           | Factory          | Builds the text that comes before the given text.        |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

@@ -1,11 +1,11 @@
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import SPACE
-from simplibs.patterns.communication.pure.SUBJECT import SUBJECT
+from typing import Final
+from simplibs.regex import Literal, ZERO_OR_MORE
+# Outers
+from ...characters import SPACE
+from ..pure.SUBJECT import SUBJECT
 
 
-EMAIL_SUBJECT = Literal("Subject:") + ZERO_OR_MORE(SPACE) + SUBJECT
+EMAIL_SUBJECT: Final = Literal("Subject:") + ZERO_OR_MORE(SPACE) + SUBJECT
 """Regex expression matching an email Subject header line.
 
 Init Params:

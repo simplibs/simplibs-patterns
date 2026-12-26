@@ -1,8 +1,8 @@
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import EXACTLY
+from typing import Final
+from simplibs.regex import ANY, EXACTLY
 
 
-EMPTY_TEXT = EXACTLY(ANY, 0)
+EMPTY_TEXT: Final = EXACTLY(ANY, 0)
 """Regex expression matching an empty string.
 
 Init Params:

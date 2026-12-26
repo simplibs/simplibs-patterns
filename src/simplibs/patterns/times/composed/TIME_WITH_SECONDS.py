@@ -1,10 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import COLON
-from simplibs.patterns.times.pure.SECOND import SECOND
-from simplibs.patterns.times.pure.TIME import TIME
+from typing import Final
+# Outers
+from ...characters import COLON
+from ..pure.SECOND import SECOND
+from ..pure.TIME import TIME
 
 
-TIME_WITH_SECONDS = TIME + COLON + SECOND
+TIME_WITH_SECONDS: Final = TIME + COLON + SECOND
 """Regex expression matching a time in HH:MM:SS form.
 
 Init Params:

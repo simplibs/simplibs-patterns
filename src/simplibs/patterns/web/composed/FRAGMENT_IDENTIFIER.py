@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import QUESTION_MARK
-from simplibs.patterns.web.pure.URL_CHARACTER import URL_CHARACTER
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import QUESTION_MARK
+from ..pure.URL_CHARACTER import URL_CHARACTER
 
 
-FRAGMENT_IDENTIFIER = ZERO_OR_MORE(URL_CHARACTER | QUESTION_MARK)
+FRAGMENT_IDENTIFIER: Final = ZERO_OR_MORE(URL_CHARACTER | QUESTION_MARK)
 """Regex expression matching the text after the # of a URL.
 
 Init Params:

@@ -1,10 +1,12 @@
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.numbers import INTEGER
-from simplibs.patterns.times.composed.TIME_WITH_SECONDS import TIME_WITH_SECONDS
+from typing import Final
+# Outers
+from ...characters import DOT
+from ...numbers import INTEGER
+# Inners
+from .TIME_WITH_SECONDS import TIME_WITH_SECONDS
 
 
-TIME_WITH_FRACTION = TIME_WITH_SECONDS + DOT + INTEGER
+TIME_WITH_FRACTION: Final = TIME_WITH_SECONDS + DOT + INTEGER
 """Regex expression matching a time with seconds and a fractional part.
 
 Init Params:

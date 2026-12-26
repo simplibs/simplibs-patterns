@@ -1,11 +1,13 @@
-# Patterns
-from simplibs.patterns.characters import SLASH
-from simplibs.patterns.dates.pure.DAY import DAY
-from simplibs.patterns.dates.pure.MONTH import MONTH
-from simplibs.patterns.dates.pure.YEAR import YEAR
+from typing import Final
+# Outers
+from ...characters import SLASH
+# Inners
+from .DAY import DAY
+from .MONTH import MONTH
+from .YEAR import YEAR
 
 
-US_DATE = MONTH + SLASH + DAY + SLASH + YEAR
+US_DATE: Final = MONTH + SLASH + DAY + SLASH + YEAR
 """Regex expression matching a date in month/day/year form.
 
 Init Params:

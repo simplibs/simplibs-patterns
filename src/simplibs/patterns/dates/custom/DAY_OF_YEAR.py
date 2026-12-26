@@ -1,12 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import EXACTLY
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    EXACTLY,
+)
+# Outers
+from ...characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
 
 
-DAY_OF_YEAR = Literal("00") + NON_ZERO_DIGIT | Literal("0") + NON_ZERO_DIGIT + DECIMAL_DIGIT | CharacterClass(CharacterRange("1", "2")) + EXACTLY(DECIMAL_DIGIT, 2) | Literal("3") + CharacterClass(CharacterRange("0", "5")) + DECIMAL_DIGIT | Literal("36") + CharacterClass(CharacterRange("0", "6"))
+DAY_OF_YEAR: Final = Literal("00") + NON_ZERO_DIGIT | Literal("0") + NON_ZERO_DIGIT + DECIMAL_DIGIT | CharacterClass(CharacterRange("1", "2")) + EXACTLY(DECIMAL_DIGIT, 2) | Literal("3") + CharacterClass(CharacterRange("0", "5")) + DECIMAL_DIGIT | Literal("36") + CharacterClass(CharacterRange("0", "6"))
 """Regex expression matching a three-digit day of the year.
 
 Init Params:

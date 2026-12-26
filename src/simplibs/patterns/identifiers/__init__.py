@@ -33,6 +33,43 @@ from .composed.IDENTIFIER_WITH_SUFFIX import IDENTIFIER_WITH_SUFFIX
 from .custom.TAG_NAME import TAG_NAME
 from .custom.ELEMENT_NAME import ELEMENT_NAME
 
+__all__ = [
+    # pure
+    "IDENTIFIER_START_CHARACTER",
+    "IDENTIFIER_CHARACTER",
+    "IDENTIFIER",
+    "SIMPLE_IDENTIFIER",
+    "NAME",
+    "QUALIFIED_IDENTIFIER",
+    "QUALIFIED_NAME",
+    "NAMESPACE",
+    "NAMESPACE_NAME",
+    "VARIABLE_NAME",
+    "CONSTANT_NAME",
+    "FUNCTION_NAME",
+    "METHOD_NAME",
+    "CLASS_NAME",
+    "TYPE_NAME",
+    "MODULE_NAME",
+    "PACKAGE_NAME",
+    "ATTRIBUTE_NAME",
+    "PROPERTY_NAME",
+    "PARAMETER_NAME",
+    "ARGUMENT_NAME",
+    "ENUM_NAME",
+    "ENUM_MEMBER_NAME",
+    "KEY",
+    "VALUE_NAME",
+    "LABEL",
+    # composed
+    "QUALIFIED_IDENTIFIER_OF",
+    "IDENTIFIER_WITH_PREFIX",
+    "IDENTIFIER_WITH_SUFFIX",
+    # custom
+    "TAG_NAME",
+    "ELEMENT_NAME",
+]
+
 
 _DESIGN_NOTES = """
 # Identifiers Patterns Sub-Package
@@ -78,4 +115,10 @@ Names and identifiers — plain and dotted identifiers, role-specific names (var
 | `QUALIFIED_IDENTIFIER_OF`    | Factory          | Builds a dotted identifier with an exact number of parts. |
 | `IDENTIFIER_WITH_PREFIX`     | Factory          | Builds an identifier part that follows a fixed prefix.    |
 | `IDENTIFIER_WITH_SUFFIX`     | Factory          | Builds an identifier part followed by a fixed suffix.     |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

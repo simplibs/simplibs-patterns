@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.times.pure.TIME import TIME
+from typing import Final
+# Inners
+from .TIME import TIME
 
 
-TWENTY_FOUR_HOUR_TIME = TIME
+TWENTY_FOUR_HOUR_TIME: Final = TIME
 """Regex expression matching a time in 24-hour form.
 
 Init Params:

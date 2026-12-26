@@ -1,10 +1,12 @@
-# Patterns
-from simplibs.patterns.characters import DASH
-from simplibs.patterns.dates.pure.YEAR import YEAR
-from simplibs.patterns.dates.custom.DAY_OF_YEAR import DAY_OF_YEAR
+from typing import Final
+# Outers
+from ...characters import DASH
+from ..custom.DAY_OF_YEAR import DAY_OF_YEAR
+# Inners
+from .YEAR import YEAR
 
 
-ORDINAL_DATE = YEAR + DASH + DAY_OF_YEAR
+ORDINAL_DATE: Final = YEAR + DASH + DAY_OF_YEAR
 """Regex expression matching a year with a day-of-year number.
 
 Init Params:

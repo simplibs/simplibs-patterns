@@ -35,7 +35,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`DISPLAY_NAME`](#display_name)
 - [`MESSAGE_ID`](#message_id)
 
-[⬅️ Back to main README](../README.md#-communication--16-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -77,6 +79,11 @@ Regex expression matching a user handle such as @name.
 ```regex
 @[a-zA-Z_][a-zA-Z0-9_]*
 ```
+
+**Notes:**
+
+The handle syntax is based on a standard programming identifier, so dots and hyphens are not
+accepted.
 
 **Example usage:**
 ```python
@@ -366,6 +373,11 @@ A letter or digit, then 2–31 letters, digits or ``. _ -``.
 [a-zA-Z0-9][a-zA-Z0-9._\-]{2,31}
 ```
 
+**Notes:**
+
+Username rules vary between services; this pattern therefore uses a generic 3–32 character range
+rather than platform-specific restrictions.
+
 **Example usage:**
 ```python
 USERNAME
@@ -420,6 +432,11 @@ Regex expression matching an email Message-ID.
 <[^@<>\s]+@[^@<>\s]+>
 ```
 
+**Notes:**
+
+The Message-ID syntax is intentionally broader than the full RFC 5322 grammar and does not
+enforce detailed `msg-id` constraints.
+
 **Example usage:**
 ```python
 MESSAGE_ID
@@ -431,4 +448,10 @@ MESSAGE_ID
 
 ---
 
-[⬅️ Back to main README](../README.md#-communication--16-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

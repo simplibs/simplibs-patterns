@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.times.composed.ISO_TIME import ISO_TIME
-from simplibs.patterns.times.composed.TIMEZONE import TIMEZONE
+from typing import Final
+# Inners
+from .ISO_TIME import ISO_TIME
+from .TIMEZONE import TIMEZONE
 
 
-TIMEZONE_TIME = ISO_TIME + TIMEZONE
+TIMEZONE_TIME: Final = ISO_TIME + TIMEZONE
 """Regex expression matching an ISO time with a time zone.
 
 Init Params:

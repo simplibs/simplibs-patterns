@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange
 
 
-DECIMAL_DIGIT = CharacterClass(CharacterRange("0", "9"))
+DECIMAL_DIGIT: Final = CharacterClass(CharacterRange("0", "9"))
 """Regex expression matching a single ASCII decimal digit.
 
 Init Params:

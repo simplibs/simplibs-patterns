@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers import IDENTIFIER
+from typing import Final
+# Outers
+from ...identifiers import IDENTIFIER
 
 
-IDENTIFIER_LIKE_TEXT = IDENTIFIER
+IDENTIFIER_LIKE_TEXT: Final = IDENTIFIER
 """Regex expression matching text shaped like an identifier.
 
 Init Params:

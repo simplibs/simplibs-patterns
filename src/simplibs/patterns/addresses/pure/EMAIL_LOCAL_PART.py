@@ -1,8 +1,12 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    ONE_OR_MORE,
+    ZERO_OR_MORE,
+)
+# Outers
+from ...characters import (
     DASH,
     DOT,
     PERCENT,
@@ -11,19 +15,21 @@ from simplibs.patterns.characters import (
 )
 
 
-EMAIL_LOCAL_PART = ONE_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DOT, UNDERSCORE, PERCENT, PLUS_SIGN, DASH))
+_ATOM = ONE_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), UNDERSCORE, PERCENT, PLUS_SIGN, DASH))
+
+EMAIL_LOCAL_PART: Final = _ATOM + ZERO_OR_MORE(DOT + _ATOM)
 """Regex expression matching the part of an email address before the @.
 
 Init Params:
     (no parameters)
 
 Pattern:
-    One or more letters, digits or ``. _ % + -``.
-    Equivalent regex: `[a-zA-Z0-9._%+\\-]+`
+    Runs of letters, digits or ``_ % + -``, separated by single dots.
+    Equivalent regex: `[a-zA-Z0-9_%+\\-]+(?:\\.[a-zA-Z0-9_%+\\-]+)*`
 
 Example:
     EMAIL_LOCAL_PART
     # Matches: "john.doe", "user+tag", "a"
-    # Does not match: "a@b", "", "a b"
+    # Does not match: "a@b", "", "a b", ".a", "a.", "a..b"
 """
 

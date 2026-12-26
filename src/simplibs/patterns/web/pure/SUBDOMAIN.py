@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.web.pure.DOMAIN_LABEL import DOMAIN_LABEL
+from typing import Final
+# Inners
+from .DOMAIN_LABEL import DOMAIN_LABEL
 
 
-SUBDOMAIN = DOMAIN_LABEL
+SUBDOMAIN: Final = DOMAIN_LABEL
 """Regex expression matching a subdomain label.
 
 Init Params:

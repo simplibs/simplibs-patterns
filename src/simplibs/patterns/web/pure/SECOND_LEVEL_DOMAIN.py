@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.web.pure.DOMAIN_LABEL import DOMAIN_LABEL
+from typing import Final
+# Inners
+from .DOMAIN_LABEL import DOMAIN_LABEL
 
 
-SECOND_LEVEL_DOMAIN = DOMAIN_LABEL
+SECOND_LEVEL_DOMAIN: Final = DOMAIN_LABEL
 """Regex expression matching a second-level domain label.
 
 Init Params:

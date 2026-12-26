@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.structured.composed.KEY_VALUE_PAIR import KEY_VALUE_PAIR
+from typing import Final
+# Inners
+from .KEY_VALUE_PAIR import KEY_VALUE_PAIR
 
 
-KEY_VALUE = KEY_VALUE_PAIR
+KEY_VALUE: Final = KEY_VALUE_PAIR
 """Regex expression matching a key=value pair.
 
 Init Params:

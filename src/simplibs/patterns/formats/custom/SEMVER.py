@@ -1,9 +1,14 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE, OPTIONAL, ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    ONE_OR_MORE,
+    OPTIONAL,
+    ZERO_OR_MORE,
+)
+# Outers
+from ...characters import (
     DASH,
     DECIMAL_DIGIT,
     DOT,
@@ -18,7 +23,7 @@ _IDENTIFIER = ONE_OR_MORE(
 )
 _IDENTIFIERS = _IDENTIFIER + ZERO_OR_MORE(DOT + _IDENTIFIER)
 
-SEMVER = _NUMBER + DOT + _NUMBER + DOT + _NUMBER + OPTIONAL(DASH + _IDENTIFIERS) + OPTIONAL(PLUS_SIGN + _IDENTIFIERS)
+SEMVER: Final = _NUMBER + DOT + _NUMBER + DOT + _NUMBER + OPTIONAL(DASH + _IDENTIFIERS) + OPTIONAL(PLUS_SIGN + _IDENTIFIERS)
 """Regex expression matching a semantic version (SemVer 2.0).
 
 Init Params:

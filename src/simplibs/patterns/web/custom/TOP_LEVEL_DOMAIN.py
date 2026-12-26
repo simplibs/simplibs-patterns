@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import BETWEEN
-from simplibs.regex.presets.character_classes import LETTER
+from typing import Final
+from simplibs.regex import BETWEEN, LETTER
 
 
-TOP_LEVEL_DOMAIN = BETWEEN(LETTER, 2, 63)
+TOP_LEVEL_DOMAIN: Final = BETWEEN(LETTER, 2, 63)
 """Regex expression matching a top-level domain.
 
 Init Params:

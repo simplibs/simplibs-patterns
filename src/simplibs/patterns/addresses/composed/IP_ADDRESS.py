@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.formats import IPV4_ADDRESS, IPV6_ADDRESS
+from typing import Final
+# Outers
+from ...formats import IPV4_ADDRESS, IPV6_ADDRESS
 
 
-IP_ADDRESS = IPV4_ADDRESS | IPV6_ADDRESS
+IP_ADDRESS: Final = IPV4_ADDRESS | IPV6_ADDRESS
 """Regex expression matching an IPv4 or IPv6 address.
 
 Init Params:

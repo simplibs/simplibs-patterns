@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.numbers.custom.NEGATIVE import NEGATIVE
-from simplibs.patterns.numbers.custom.ZERO import ZERO
+from typing import Final
+# Outers
+from ..custom.NEGATIVE import NEGATIVE
+from ..custom.ZERO import ZERO
 
 
-NON_POSITIVE = ZERO | NEGATIVE
+NON_POSITIVE: Final = NEGATIVE | ZERO
 """Regex expression matching an integer less than or equal to zero.
 
 Init Params:
@@ -11,7 +12,7 @@ Init Params:
 
 Pattern:
     `ZERO` or `NEGATIVE`.
-    Equivalent regex: `[+\\-]?0+|\\-0*[1-9][0-9]*`
+    Equivalent regex: `\\-0*[1-9][0-9]*|[+\\-]?0+`
 
 Example:
     NON_POSITIVE
@@ -19,3 +20,10 @@ Example:
     # Does not match: "5", "+1", ""
 """
 
+
+_DESIGN_NOTES = """
+# NON_POSITIVE — Why `NEGATIVE` Stands First
+
+## Purpose
+Zero or a negative integer. With `ZERO` first, `search` would take only `-0` out of `-05`.
+"""

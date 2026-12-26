@@ -1,12 +1,16 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import BETWEEN, OPTIONAL
-from simplibs.regex.presets.character_classes import ALPHANUMERIC
-# Patterns
-from simplibs.patterns.characters import DASH
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    BETWEEN,
+    OPTIONAL,
+    ALPHANUMERIC,
+)
+# Outers
+from ...characters import DASH
 
 
-DOMAIN_LABEL = ALPHANUMERIC + OPTIONAL(BETWEEN(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH), 0, 61) + ALPHANUMERIC)
+DOMAIN_LABEL: Final = ALPHANUMERIC + OPTIONAL(BETWEEN(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH), 0, 61) + ALPHANUMERIC)
 """Regex expression matching a single label of a domain name.
 
 Init Params:

@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.pure.INTEGER import INTEGER
+from typing import Final
+# Inners
+from .INTEGER import INTEGER
 
 
-FRACTIONAL_PART = INTEGER
+FRACTIONAL_PART: Final = INTEGER
 """Regex expression matching the fractional part of a decimal number.
 
 Init Params:

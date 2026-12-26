@@ -1,11 +1,11 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import SEMICOLON
-from simplibs.patterns.structured.composed.LIST_OF import LIST_OF
+from typing import Final
+from simplibs.regex import CharacterClass, ONE_OR_MORE
+# Outers
+from ...characters import SEMICOLON
+from ..composed.LIST_OF import LIST_OF
 
 
-SEMICOLON_SEPARATED_LIST = LIST_OF(ONE_OR_MORE(CharacterClass(SEMICOLON, negate=True)), SEMICOLON)
+SEMICOLON_SEPARATED_LIST: Final = LIST_OF(ONE_OR_MORE(CharacterClass(SEMICOLON, negate=True)), SEMICOLON)
 """Regex expression matching a list of items separated by a semicolon.
 
 Init Params:

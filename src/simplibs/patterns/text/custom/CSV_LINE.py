@@ -1,11 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-from simplibs.regex.presets.literals import CARRIAGE_RETURN, NEWLINE
-# Patterns
-from simplibs.patterns.characters import COMMA
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    ZERO_OR_MORE,
+    CARRIAGE_RETURN,
+    NEWLINE,
+)
+# Outers
+from ...characters import COMMA
 
 
-CSV_LINE = ZERO_OR_MORE(CharacterClass(COMMA, CARRIAGE_RETURN, NEWLINE, negate=True)) + ZERO_OR_MORE(COMMA + ZERO_OR_MORE(CharacterClass(COMMA, CARRIAGE_RETURN, NEWLINE, negate=True)))
+CSV_LINE: Final = ZERO_OR_MORE(CharacterClass(COMMA, CARRIAGE_RETURN, NEWLINE, negate=True)) + ZERO_OR_MORE(COMMA + ZERO_OR_MORE(CharacterClass(COMMA, CARRIAGE_RETURN, NEWLINE, negate=True)))
 """Regex expression matching one line of comma-separated fields.
 
 Init Params:
@@ -24,8 +28,11 @@ Example:
     # Does not match: "a\\nb"
 """
 
-_DESIGN_NOTES = """
-A full CSV pattern would need quoted-field handling and escaping rules. Keep this term
-deliberately simple unless a dedicated CSV grammar is introduced.
-"""
 
+_DESIGN_NOTES = """
+# CSV_LINE — Without Quoted Fields
+
+## Purpose
+A simple comma-separated line. Quoted fields need escaping rules of their own, which this term
+does not carry.
+"""

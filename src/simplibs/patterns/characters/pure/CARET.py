@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-CARET = Literal("^")
+CARET: Final = Literal("^")
 """Regex expression matching the caret character.
 
 Init Params:

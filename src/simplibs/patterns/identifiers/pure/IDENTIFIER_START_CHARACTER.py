@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-# Patterns
-from simplibs.patterns.characters import UNDERSCORE
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange
+# Outers
+from ...characters import UNDERSCORE
 
 
-IDENTIFIER_START_CHARACTER = CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), UNDERSCORE)
+IDENTIFIER_START_CHARACTER: Final = CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), UNDERSCORE)
 """Regex expression matching a character an identifier may start with.
 
 Init Params:

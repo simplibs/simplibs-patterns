@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import MONTH_NUMBER
+from typing import Final
+# Outers
+from ...numbers import MONTH_NUMBER
 
 
-MONTH = MONTH_NUMBER
+MONTH: Final = MONTH_NUMBER
 """Regex expression matching a two-digit month.
 
 Init Params:

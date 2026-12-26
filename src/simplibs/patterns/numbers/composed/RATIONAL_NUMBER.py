@@ -1,9 +1,11 @@
-# Patterns
-from simplibs.patterns.numbers.pure.FRACTION import FRACTION
-from simplibs.patterns.numbers.composed.SIGNED import SIGNED
+from typing import Final
+# Outers
+from ..pure.FRACTION import FRACTION
+# Inners
+from .SIGNED import SIGNED
 
 
-RATIONAL_NUMBER = SIGNED(FRACTION)
+RATIONAL_NUMBER: Final = SIGNED(FRACTION)
 """Regex expression matching a fraction with an optional sign.
 
 Init Params:

@@ -46,7 +46,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`ULID`](#ulid)
 - [`JWT`](#jwt)
 
-[⬅️ Back to main README](../README.md#-formats--27-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -114,6 +116,11 @@ Regex expression matching a CSS hex color.
 \#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})
 ```
 
+**Notes:**
+
+Only the 3-digit and 6-digit CSS hexadecimal color forms are matched; alpha variants are not
+included.
+
 **Example usage:**
 ```python
 HEX_COLOR
@@ -164,6 +171,11 @@ Six pairs of hex digits separated by colons.
 [0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5}
 ```
 
+**Notes:**
+
+Only colon-separated hexadecimal pairs are matched; hyphen-separated and Cisco-style dotted
+notations are not included.
+
 **Example usage:**
 ```python
 MAC_ADDRESS
@@ -184,10 +196,6 @@ Regex expression matching an IPv4 address.
 
 **Pattern:**
 Four numbers `0`–`255` without leading zeros, separated by dots.
-
-```regex
-(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])(?:\.(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])){3}
-```
 
 **Example usage:**
 ```python
@@ -447,10 +455,6 @@ Regex expression matching a CSS rgb() color.
 **Pattern:**
 `rgb(` followed by three 0–255 components separated by commas (optional spaces), then `)`.
 
-```regex
-rgb\((?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])(?:,\ *(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])){2}\)
-```
-
 **Example usage:**
 ```python
 RGB_COLOR
@@ -471,10 +475,6 @@ Regex expression matching a CSS rgba() color.
 
 **Pattern:**
 `rgba(` followed by three 0–255 components and an alpha value from 0 to 1, then `)`.
-
-```regex
-rgba\((?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])(?:,\ *(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])){2},\ *(?:0(?:\.[0-9]+)?|1(?:\.0+)?|\.[0-9]+)\)
-```
 
 **Example usage:**
 ```python
@@ -501,6 +501,10 @@ Regex expression matching an ISBN-10 or ISBN-13.
 97[89][0-9]{10}|[0-9]{9}[0-9Xx]
 ```
 
+**Notes:**
+
+Only unhyphenated ISBN-10 and ISBN-13 forms are matched.
+
 **Example usage:**
 ```python
 ISBN
@@ -526,6 +530,10 @@ A `SHA256`, `SHA1` or `MD5` digest (64, 40 or 32 hex digits).
 [0-9a-fA-F]{64}|[0-9a-fA-F]{40}|[0-9a-fA-F]{32}
 ```
 
+**Notes:**
+
+The pattern is limited to the common SHA-256, SHA-1 and MD5 hexadecimal digest lengths.
+
 **Example usage:**
 ```python
 HASH
@@ -547,9 +555,10 @@ Regex expression matching a semantic version (SemVer 2.0).
 **Pattern:**
 `MAJOR.MINOR.PATCH` without leading zeros, optionally followed by `-prerelease` and `+build` parts.
 
-```regex
-(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:\-[a-zA-Z0-9\-]+(?:\.[a-zA-Z0-9\-]+)*)?(?:\+[a-zA-Z0-9\-]+(?:\.[a-zA-Z0-9\-]+)*)?
-```
+**Notes:**
+
+Numeric pre-release identifiers may contain leading zeros, although strict SemVer 2.0 syntax
+does not permit them.
 
 **Example usage:**
 ```python
@@ -575,6 +584,9 @@ Eight groups of 1–4 hex digits separated by colons, with one run of zero group
 **Notes:**
 
 Embedded IPv4 tails (::ffff:192.0.2.1) and zone ids (fe80::1%eth0) are not covered.
+
+IPv4-embedded forms and interface zone identifiers are not supported; the pattern covers
+standard textual IPv6 forms.
 
 **Example usage:**
 ```python
@@ -605,6 +617,9 @@ Regex expression matching a credit card number without separators.
 
 Only the length is checked — no brand prefix and no Luhn checksum.
 
+Only the numeric length is checked; card-brand prefixes, checksums and separator characters are
+not validated.
+
 **Example usage:**
 ```python
 CREDIT_CARD_NUMBER
@@ -634,6 +649,9 @@ Two letters (country), two check digits and 11–30 uppercase letters or digits.
 
 Country-specific lengths and the mod-97 checksum are not verified.
 
+Country-specific IBAN lengths and the mod-97 checksum are not validated; the pattern uses a
+universal structural form.
+
 **Example usage:**
 ```python
 IBAN
@@ -658,6 +676,11 @@ Groups of four Base64 characters, optionally ended by a padded tail (`xx==` or `
 ```regex
 (?:[A-Za-z0-9+/]{4})+(?:[A-Za-z0-9+/]{2}={2}|[A-Za-z0-9+/]{3}=)?|[A-Za-z0-9+/]{2}={2}|[A-Za-z0-9+/]{3}=
 ```
+
+**Notes:**
+
+Only standard Base64 syntax with optional `=` padding is matched; line-wrapped and unpadded
+variants are not included.
 
 **Example usage:**
 ```python
@@ -713,6 +736,10 @@ Regex expression matching a ULID.
 [0-7][0-9A-HJKMNP-TV-Z]{25}
 ```
 
+**Notes:**
+
+Only uppercase Crockford Base32 characters are accepted; lowercase ULIDs are not matched.
+
 **Example usage:**
 ```python
 ULID
@@ -742,6 +769,9 @@ Three Base64URL segments separated by dots (`header.payload.signature`).
 
 Only the shape is checked; the segments are not decoded or verified.
 
+Only three non-empty Base64URL segments are matched, so a JWT with an empty signature segment is
+excluded.
+
 **Example usage:**
 ```python
 JWT
@@ -753,4 +783,10 @@ JWT
 
 ---
 
-[⬅️ Back to main README](../README.md#-formats--27-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

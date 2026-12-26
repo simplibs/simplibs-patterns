@@ -40,6 +40,50 @@ from .custom.TOP_LEVEL_DOMAIN import TOP_LEVEL_DOMAIN
 from .custom.URI import URI
 from .custom.URN import URN
 
+__all__ = [
+    # pure
+    "URL_SCHEME",
+    "URL_CHARACTER",
+    "URL_USERINFO",
+    "DOMAIN_LABEL",
+    "SUBDOMAIN",
+    "SECOND_LEVEL_DOMAIN",
+    "DOMAIN",
+    "DOMAIN_NAME",
+    "HOSTNAME",
+    "QUERY_PARAMETER",
+    "HTTP_METHOD",
+    "HTTP_STATUS_CODE",
+    "HTTP_VERSION",
+    "HTTP_HEADER_NAME",
+    "HTTP_HEADER_VALUE",
+    "COOKIE_VALUE",
+    "COOKIE_NAME",
+    # composed
+    "HOST",
+    "URL_HOST",
+    "URL_PORT",
+    "URL_PATH",
+    "FRAGMENT_IDENTIFIER",
+    "URL_FRAGMENT",
+    "URL_QUERY",
+    "URL_LOCATION",
+    "URL",
+    "HTTP_URL",
+    "HTTPS_URL",
+    "WEB_ADDRESS",
+    "WEB_RESOURCE",
+    "ENDPOINT",
+    "API_ENDPOINT",
+    "QUERY_STRING",
+    "HTTP_HEADER",
+    "COOKIE",
+    # custom
+    "TOP_LEVEL_DOMAIN",
+    "URI",
+    "URN",
+]
+
 
 _DESIGN_NOTES = """
 # Web Patterns Sub-Package
@@ -92,4 +136,10 @@ The web — URLs and their components, domains and hosts, query strings, HTTP me
 | `COOKIE_VALUE`        | Regex Expression | A cookie value.                                       |
 | `COOKIE_NAME`         | Regex Expression | A cookie name.                                        |
 | `COOKIE`              | Regex Expression | A cookie pair.                                        |
+| `composed` | Folder | Explicit combinations of other terms, and parametrized factories. |
+| `custom` | Folder | Terms that needed a semantic decision (ranges, locales, languages). |
+| `pure` | Folder | Named concepts with a standalone definition. |
+
+## Domain Folder: `__all__`
+The domain is imported on its own, so it defines `__all__`: every term of its sub-folders.
 """

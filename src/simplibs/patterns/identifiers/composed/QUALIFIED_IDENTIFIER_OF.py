@@ -1,8 +1,7 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.presets.quantifiers import EXACTLY
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from simplibs.regex import Regex, EXACTLY
+# Outers
+from ...characters import DOT
+from ..pure.IDENTIFIER import IDENTIFIER
 
 
 def QUALIFIED_IDENTIFIER_OF(parts: int) -> Regex:

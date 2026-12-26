@@ -1,9 +1,10 @@
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.web.composed.URL_LOCATION import URL_LOCATION
+from typing import Final
+from simplibs.regex import Literal
+# Inners
+from .URL_LOCATION import URL_LOCATION
 
 
-HTTPS_URL = Literal("https://") + URL_LOCATION
+HTTPS_URL: Final = Literal("https://") + URL_LOCATION
 """Regex expression matching an https:// URL.
 
 Init Params:

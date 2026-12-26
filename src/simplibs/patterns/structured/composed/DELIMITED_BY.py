@@ -1,5 +1,6 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
+from simplibs.regex import Regex, ZERO_OR_MORE
+# Outers
+from ..._validations import validate_regex_argument
 
 
 def DELIMITED_BY(item: Regex, delimiter: Regex) -> Regex:
@@ -19,5 +20,11 @@ def DELIMITED_BY(item: Regex, delimiter: Regex) -> Regex:
         # Matches: "usr", "usr/local/bin"
         # Does not match: "/usr", "usr/", "usr//bin", ""
     """
+
+    # 1. Only regex expressions can be composed
+    validate_regex_argument(item, "item")
+    validate_regex_argument(delimiter, "delimiter")
+
+    # 2. Compose the term
     return item + ZERO_OR_MORE(delimiter + item)
 

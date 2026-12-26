@@ -1,9 +1,11 @@
-# Patterns
-from simplibs.patterns.numbers.pure.EXPONENT import EXPONENT
-from simplibs.patterns.numbers.composed.SIGNED_INTEGER import SIGNED_INTEGER
+from typing import Final
+# Outers
+from ..pure.EXPONENT import EXPONENT
+# Inners
+from .SIGNED_INTEGER import SIGNED_INTEGER
 
 
-EXPONENT_PART = EXPONENT + SIGNED_INTEGER
+EXPONENT_PART: Final = EXPONENT + SIGNED_INTEGER
 """Regex expression matching the exponent part of a number in scientific notation.
 
 Init Params:

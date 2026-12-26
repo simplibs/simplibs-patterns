@@ -57,7 +57,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`URI`](#uri)
 - [`URN`](#urn)
 
-[⬅️ Back to main README](../README.md#-web--38-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -119,10 +121,10 @@ Regex expression matching the user information part of a URL.
 *(no parameters)*
 
 **Pattern:**
-Word characters, `-`, `.`, `:`, `~` or `%`, e.g. `user` or `user:password`.
+ASCII letters, digits, `_`, `-`, `.`, `:`, `~` or `%`, e.g. `user` or `user:password`.
 
 ```regex
-[\w\-.:~%]+
+[a-zA-Z0-9_\-.:~%]+
 ```
 
 **Example usage:**
@@ -267,6 +269,11 @@ A `DOMAIN_LABEL` followed by any number of (dot, `DOMAIN_LABEL`) pairs.
 [a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*
 ```
 
+**Notes:**
+
+Only the shape is checked: an all-numeric host such as `999.999.999.999` is accepted as a host name.
+Use `IPV4_ADDRESS` where an address is required.
+
 **Example usage:**
 ```python
 HOSTNAME
@@ -286,10 +293,11 @@ Regex expression matching a single key=value query parameter.
 *(no parameters)*
 
 **Pattern:**
-A key, `=` and a (possibly empty) value; neither contains `&` or `=`.
+A key, `=` and a (possibly empty) value of ASCII characters; neither contains `&` or `=`.
+Other characters are written percent-encoded.
 
 ```regex
-[\w\-.~%+]+=[\w\-.~%+,:@/]*
+[a-zA-Z0-9_\-.~%+]+=[a-zA-Z0-9_\-.~%+,:@/]*
 ```
 
 **Example usage:**
@@ -417,6 +425,11 @@ Printable ASCII characters and tabs; may be empty.
 [\t -~]*
 ```
 
+**Notes:**
+
+Only printable ASCII characters and tabs are matched; obsolete line folding and non-ASCII header
+bytes are not supported.
+
 **Example usage:**
 ```python
 HTTP_HEADER_VALUE
@@ -436,11 +449,15 @@ Regex expression matching a cookie value.
 *(no parameters)*
 
 **Pattern:**
-Word characters and ``- . ~ % + / = :``; may be empty.
+ASCII letters, digits and ``_``, ``- . ~ % + / = :``; may be empty.
 
 ```regex
-[\w\-.~%+/=:]*
+[a-zA-Z0-9_\-.~%+/=:]*
 ```
+
+**Notes:**
+
+The pattern accepts a conservative subset of the RFC 6265 cookie-octet characters.
 
 **Example usage:**
 ```python
@@ -486,7 +503,7 @@ Regex expression matching a host: IPv4, IPv6 or host name.
 *(no parameters)*
 
 **Pattern:**
-`IPV4_ADDRESS`, `IPV6_ADDRESS` or `HOSTNAME`.
+`IPV6_ADDRESS` or `HOSTNAME` (which covers the form of an IPv4 address).
 
 **Example usage:**
 ```python
@@ -507,7 +524,7 @@ Regex expression matching the host part of a URL.
 *(no parameters)*
 
 **Pattern:**
-`IPV4_ADDRESS`, an IPv6 address in square brackets, or a `HOSTNAME`.
+An IPv6 address in square brackets, or a `HOSTNAME` (which covers the form of an IPv4 address).
 
 **Example usage:**
 ```python
@@ -684,6 +701,8 @@ A `URL_SCHEME`, `://` and a `URL_LOCATION`.
 
 **Notes:**
 
+Only the shape is checked: an all-numeric host such as `999.999.999.999` is accepted as a host name.
+Use `IPV4_ADDRESS` where an address is required.
 URLs without `//` (mailto:, urn:) are `URI`s, not `URL`s.
 
 **Example usage:**
@@ -838,7 +857,7 @@ Regex expression matching a query string made of key=value parameters.
 `?` followed by `QUERY_PARAMETER`s separated by `&`.
 
 ```regex
-\?[\w\-.~%+]+=[\w\-.~%+,:@/]*(?:\&[\w\-.~%+]+=[\w\-.~%+,:@/]*)*
+\?[a-zA-Z0-9_\-.~%+]+=[a-zA-Z0-9_\-.~%+,:@/]*(?:\&[a-zA-Z0-9_\-.~%+]+=[a-zA-Z0-9_\-.~%+,:@/]*)*
 ```
 
 **Notes:**
@@ -892,7 +911,7 @@ Regex expression matching a cookie pair.
 A `COOKIE_NAME`, `=` and a `COOKIE_VALUE`.
 
 ```regex
-[a-zA-Z0-9!#$%&'*+\-.\^_`|~]+=[\w\-.~%+/=:]*
+[a-zA-Z0-9!#$%&'*+\-.\^_`|~]+=[a-zA-Z0-9_\-.~%+/=:]*
 ```
 
 **Example usage:**
@@ -919,6 +938,11 @@ Regex expression matching a top-level domain.
 ```regex
 [a-zA-Z]{2,63}
 ```
+
+**Notes:**
+
+Only ASCII-letter TLDs are matched; Unicode TLDs and punycode forms such as `xn--...` are not
+supported.
 
 **Example usage:**
 ```python
@@ -985,4 +1009,10 @@ URN
 
 ---
 
-[⬅️ Back to main README](../README.md#-web--38-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

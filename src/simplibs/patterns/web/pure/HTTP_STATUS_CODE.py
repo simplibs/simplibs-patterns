@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import EXACTLY
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, EXACTLY
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-HTTP_STATUS_CODE = CharacterClass(CharacterRange("1", "5")) + EXACTLY(DECIMAL_DIGIT, 2)
+HTTP_STATUS_CODE: Final = CharacterClass(CharacterRange("1", "5")) + EXACTLY(DECIMAL_DIGIT, 2)
 """Regex expression matching an HTTP status code.
 
 Init Params:

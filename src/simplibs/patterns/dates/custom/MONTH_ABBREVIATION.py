@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-MONTH_ABBREVIATION = Literal("Jan") | Literal("Feb") | Literal("Mar") | Literal("Apr") | Literal("May") | Literal("Jun") | Literal("Jul") | Literal("Aug") | Literal("Sep") | Literal("Oct") | Literal("Nov") | Literal("Dec")
+MONTH_ABBREVIATION: Final = Literal("Jan") | Literal("Feb") | Literal("Mar") | Literal("Apr") | Literal("May") | Literal("Jun") | Literal("Jul") | Literal("Aug") | Literal("Sep") | Literal("Oct") | Literal("Nov") | Literal("Dec")
 """Regex expression matching a three-letter English month abbreviation.
 
 Init Params:

@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.formats.pure.UUID import UUID
+from typing import Final
+# Inners
+from .UUID import UUID
 
 
-GUID = UUID
+GUID: Final = UUID
 """Regex expression matching a GUID.
 
 Init Params:

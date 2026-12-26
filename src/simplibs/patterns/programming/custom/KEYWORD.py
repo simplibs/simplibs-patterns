@@ -1,13 +1,16 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.containers.Alternation import Alternation
-from simplibs.regex.presets.anchors import WORD_BOUNDARY
-# Patterns
-from simplibs.patterns.programming.enums.Language import Language
+from simplibs.regex import (
+    Regex,
+    Literal,
+    Alternation,
+    WORD_BOUNDARY,
+)
+# Outers
+from ..enums.Language import Language
+from .._validations import validate_language
 
 
 _PYTHON_KEYWORDS = ("False", "None", "True", "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del", "elif", "else", "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "while", "with", "yield")
-_JAVASCRIPT_KEYWORDS = ("async", "await", "break", "case", "catch", "class", "const", "continue", "debugger", "default", "delete", "do", "else", "export", "extends", "finally", "for", "function", "if", "import", "in", "instanceof", "let", "new", "return", "static", "super", "switch", "this", "throw", "try", "typeof", "var", "void", "while", "with", "yield")
+_JAVASCRIPT_KEYWORDS = ("async", "await", "break", "case", "catch", "class", "const", "continue", "debugger", "default", "delete", "do", "else", "enum", "export", "extends", "false", "finally", "for", "function", "if", "import", "in", "instanceof", "let", "new", "null", "return", "static", "super", "switch", "this", "throw", "true", "try", "typeof", "var", "void", "while", "with", "yield")
 _KEYWORDS = {
     Language.PYTHON: WORD_BOUNDARY + Alternation(*(Literal(word) for word in _PYTHON_KEYWORDS)) + WORD_BOUNDARY,
     Language.JAVASCRIPT: WORD_BOUNDARY + Alternation(*(Literal(word) for word in _JAVASCRIPT_KEYWORDS)) + WORD_BOUNDARY,
@@ -23,7 +26,8 @@ def KEYWORD(language: Language) -> Regex:
         Any reserved word of the language, as a whole word.
 
     Notes:
-        Hard keywords only. Soft keywords (Python `match`, `case`, `type`) and the literals `True` / `None` are not special-cased beyond the list.
+        Reserved words, including the literals (`True`, `None`, `null` ...). Soft keywords (Python `match`, `case`, `type`)
+        are not included.
 
     Example:
         pattern = KEYWORD(Language.PYTHON)
@@ -31,12 +35,18 @@ def KEYWORD(language: Language) -> Regex:
         # Finds "lambda" in "x = lambda: 0"
         # No match in: "define", "x = 1"
     """
+
+    # 1. Only a Language member selects a table
+    validate_language(language)
+
+    # 2. The expression of the chosen language
     return _KEYWORDS[language]
 
 
 _DESIGN_NOTES = """
-Keyword tables are version-sensitive. If broader language/version coverage is added, keep the
-source of the keyword set explicit rather than embedding version assumptions in the pattern
-itself.
-"""
+# KEYWORD — Reserved Words per Language
 
+## Purpose
+The reserved words, literals included. The tables depend on the version of the language, so they
+are written out in the file.
+"""

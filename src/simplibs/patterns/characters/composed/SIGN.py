@@ -1,10 +1,11 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-# Patterns
-from simplibs.patterns.characters.pure.MINUS_SIGN import MINUS_SIGN
-from simplibs.patterns.characters.pure.PLUS_SIGN import PLUS_SIGN
+from typing import Final
+from simplibs.regex import CharacterClass
+# Outers
+from ..pure.MINUS_SIGN import MINUS_SIGN
+from ..pure.PLUS_SIGN import PLUS_SIGN
 
 
-SIGN = CharacterClass(PLUS_SIGN, MINUS_SIGN)
+SIGN: Final = CharacterClass(PLUS_SIGN, MINUS_SIGN)
 """Regex expression matching a single sign character.
 
 Init Params:

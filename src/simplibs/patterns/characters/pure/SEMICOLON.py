@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-SEMICOLON = Literal(";")
+SEMICOLON: Final = Literal(";")
 """Regex expression matching the semicolon character.
 
 Init Params:

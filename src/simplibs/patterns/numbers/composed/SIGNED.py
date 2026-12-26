@@ -1,7 +1,7 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.presets.quantifiers import OPTIONAL
-# Patterns
-from simplibs.patterns.characters import SIGN
+from simplibs.regex import Regex, OPTIONAL
+# Outers
+from ..._validations import validate_regex_argument
+from ...characters import SIGN
 
 
 def SIGNED(number: Regex) -> Regex:
@@ -20,5 +20,10 @@ def SIGNED(number: Regex) -> Regex:
         # Matches: "42", "-42", "+42"
         # Does not match: "--1", "- 1", "", "4-2"
     """
+
+    # 1. Only regex expressions can be composed
+    validate_regex_argument(number, "number")
+
+    # 2. Compose the term
     return OPTIONAL(SIGN) + number
 

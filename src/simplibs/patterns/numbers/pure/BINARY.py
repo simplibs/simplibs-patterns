@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import BINARY_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, Literal, ONE_OR_MORE
+# Outers
+from ...characters import BINARY_DIGIT
 
 
-BINARY = Literal("0") + CharacterClass(Literal("b"), Literal("B")) + ONE_OR_MORE(BINARY_DIGIT)
+BINARY: Final = Literal("0") + CharacterClass(Literal("b"), Literal("B")) + ONE_OR_MORE(BINARY_DIGIT)
 """Regex expression matching a binary number literal.
 
 Init Params:

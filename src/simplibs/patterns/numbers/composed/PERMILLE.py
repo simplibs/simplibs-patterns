@@ -1,9 +1,10 @@
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.numbers.composed.NUMBER import NUMBER
+from typing import Final
+from simplibs.regex import Literal
+# Inners
+from .NUMBER import NUMBER
 
 
-PERMILLE = NUMBER + Literal("‰")
+PERMILLE: Final = NUMBER + Literal("‰")
 """Regex expression matching a number followed by a per-mille sign.
 
 Init Params:

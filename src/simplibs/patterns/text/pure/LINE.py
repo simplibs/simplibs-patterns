@@ -1,8 +1,8 @@
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
+from typing import Final
+from simplibs.regex import ANY, ZERO_OR_MORE
 
 
-LINE = ZERO_OR_MORE(ANY)
+LINE: Final = ZERO_OR_MORE(ANY)
 """Regex expression matching one line of text, possibly empty.
 
 Init Params:

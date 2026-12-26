@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-SPACE = Literal(" ")
+SPACE: Final = Literal(" ")
 """Regex expression matching a single space character.
 
 Init Params:

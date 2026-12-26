@@ -1,14 +1,17 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-from simplibs.regex.presets.character_classes import ALPHANUMERIC
-# Patterns
-from simplibs.patterns.characters import COLON, DASH
-from simplibs.patterns.text import NON_WHITESPACE_TEXT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    ZERO_OR_MORE,
+    ALPHANUMERIC,
+)
+# Outers
+from ...characters import COLON, DASH
+from ...text import NON_WHITESPACE_TEXT
 
 
-URN = Literal("urn:") + ALPHANUMERIC + ZERO_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH)) + COLON + NON_WHITESPACE_TEXT
+URN: Final = Literal("urn:") + ALPHANUMERIC + ZERO_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DASH)) + COLON + NON_WHITESPACE_TEXT
 """Regex expression matching a URN.
 
 Init Params:

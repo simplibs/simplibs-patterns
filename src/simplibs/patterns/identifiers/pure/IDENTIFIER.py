@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER_CHARACTER import IDENTIFIER_CHARACTER
-from simplibs.patterns.identifiers.pure.IDENTIFIER_START_CHARACTER import IDENTIFIER_START_CHARACTER
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Inners
+from .IDENTIFIER_CHARACTER import IDENTIFIER_CHARACTER
+from .IDENTIFIER_START_CHARACTER import IDENTIFIER_START_CHARACTER
 
 
-IDENTIFIER = IDENTIFIER_START_CHARACTER + ZERO_OR_MORE(IDENTIFIER_CHARACTER)
+IDENTIFIER: Final = IDENTIFIER_START_CHARACTER + ZERO_OR_MORE(IDENTIFIER_CHARACTER)
 """Regex expression matching a language-neutral identifier.
 
 Init Params:

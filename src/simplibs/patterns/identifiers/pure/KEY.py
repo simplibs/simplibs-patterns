@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-KEY = IDENTIFIER
+KEY: Final = IDENTIFIER
 """Regex expression matching a key name.
 
 Init Params:

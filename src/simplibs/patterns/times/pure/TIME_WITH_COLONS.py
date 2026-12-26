@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.times.pure.TIME import TIME
+from typing import Final
+# Inners
+from .TIME import TIME
 
 
-TIME_WITH_COLONS = TIME
+TIME_WITH_COLONS: Final = TIME
 """Regex expression matching a time written with colons.
 
 Init Params:

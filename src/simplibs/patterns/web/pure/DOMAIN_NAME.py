@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.web.pure.DOMAIN import DOMAIN
+from typing import Final
+# Inners
+from .DOMAIN import DOMAIN
 
 
-DOMAIN_NAME = DOMAIN
+DOMAIN_NAME: Final = DOMAIN
 """Regex expression matching a domain name.
 
 Init Params:

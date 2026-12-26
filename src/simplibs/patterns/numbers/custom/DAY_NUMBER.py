@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, Literal
+# Outers
+from ...characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
 
 
-DAY_NUMBER = Literal("0") + NON_ZERO_DIGIT | CharacterClass(CharacterRange("1", "2")) + DECIMAL_DIGIT | Literal("3") + CharacterClass(Literal("0"), Literal("1"))
+DAY_NUMBER: Final = Literal("0") + NON_ZERO_DIGIT | CharacterClass(CharacterRange("1", "2")) + DECIMAL_DIGIT | Literal("3") + CharacterClass(Literal("0"), Literal("1"))
 """Regex expression matching a two-digit day-of-month number.
 
 Init Params:

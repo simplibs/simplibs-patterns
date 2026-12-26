@@ -1,10 +1,12 @@
-# Patterns
-from simplibs.patterns.characters import COLON
-from simplibs.patterns.times.pure.HOUR import HOUR
-from simplibs.patterns.times.pure.MINUTE import MINUTE
+from typing import Final
+# Outers
+from ...characters import COLON
+# Inners
+from .HOUR import HOUR
+from .MINUTE import MINUTE
 
 
-TIME = HOUR + COLON + MINUTE
+TIME: Final = HOUR + COLON + MINUTE
 """Regex expression matching a time in HH:MM form.
 
 Init Params:

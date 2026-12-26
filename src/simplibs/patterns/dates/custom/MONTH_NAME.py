@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-MONTH_NAME = Literal("January") | Literal("February") | Literal("March") | Literal("April") | Literal("May") | Literal("June") | Literal("July") | Literal("August") | Literal("September") | Literal("October") | Literal("November") | Literal("December")
+MONTH_NAME: Final = Literal("January") | Literal("February") | Literal("March") | Literal("April") | Literal("May") | Literal("June") | Literal("July") | Literal("August") | Literal("September") | Literal("October") | Literal("November") | Literal("December")
 """Regex expression matching an English month name.
 
 Init Params:
@@ -19,10 +20,3 @@ Example:
     # Matches: "January", "May", "December"
     # Does not match: "january", "Mar", "Sept"
 """
-
-_DESIGN_NOTES = """
-Locale-specific month names are intentionally outside this term's scope. If broader locale
-support is added later, it should be represented explicitly rather than changing the meaning of
-`MONTH_NAME`.
-"""
-

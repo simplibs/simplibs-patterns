@@ -1,11 +1,12 @@
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import COLON, SPACE
-from simplibs.patterns.web.pure.HTTP_HEADER_NAME import HTTP_HEADER_NAME
-from simplibs.patterns.web.pure.HTTP_HEADER_VALUE import HTTP_HEADER_VALUE
+from typing import Final
+from simplibs.regex import ZERO_OR_MORE
+# Outers
+from ...characters import COLON, SPACE
+from ..pure.HTTP_HEADER_NAME import HTTP_HEADER_NAME
+from ..pure.HTTP_HEADER_VALUE import HTTP_HEADER_VALUE
 
 
-HTTP_HEADER = HTTP_HEADER_NAME + COLON + ZERO_OR_MORE(SPACE) + HTTP_HEADER_VALUE
+HTTP_HEADER: Final = HTTP_HEADER_NAME + COLON + ZERO_OR_MORE(SPACE) + HTTP_HEADER_VALUE
 """Regex expression matching an HTTP header line.
 
 Init Params:

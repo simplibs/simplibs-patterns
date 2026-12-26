@@ -1,10 +1,11 @@
-# Patterns
-from simplibs.patterns.characters import COLON
-from simplibs.patterns.text import NON_WHITESPACE_TEXT
-from simplibs.patterns.web.pure.URL_SCHEME import URL_SCHEME
+from typing import Final
+# Outers
+from ...characters import COLON
+from ...text import NON_WHITESPACE_TEXT
+from ..pure.URL_SCHEME import URL_SCHEME
 
 
-URI = URL_SCHEME + COLON + NON_WHITESPACE_TEXT
+URI: Final = URL_SCHEME + COLON + NON_WHITESPACE_TEXT
 """Regex expression matching a URI: a scheme, a colon and non-whitespace text.
 
 Init Params:

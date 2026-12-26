@@ -1,10 +1,10 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
-# Patterns
-from simplibs.patterns.characters import DASH
+from typing import Final
+from simplibs.regex import EXACTLY, HEX_DIGIT
+# Outers
+from ...characters import DASH
 
 
-UUID = EXACTLY(HEX_DIGIT, 8) + DASH + EXACTLY(HEX_DIGIT, 4) + DASH + EXACTLY(HEX_DIGIT, 4) + DASH + EXACTLY(HEX_DIGIT, 4) + DASH + EXACTLY(HEX_DIGIT, 12)
+UUID: Final = EXACTLY(HEX_DIGIT, 8) + DASH + EXACTLY(HEX_DIGIT, 4) + DASH + EXACTLY(HEX_DIGIT, 4) + DASH + EXACTLY(HEX_DIGIT, 4) + DASH + EXACTLY(HEX_DIGIT, 12)
 """Regex expression matching a UUID in canonical form.
 
 Init Params:

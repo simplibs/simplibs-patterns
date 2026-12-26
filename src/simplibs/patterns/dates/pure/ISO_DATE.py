@@ -1,11 +1,13 @@
-# Patterns
-from simplibs.patterns.characters import DASH
-from simplibs.patterns.dates.pure.DAY import DAY
-from simplibs.patterns.dates.pure.MONTH import MONTH
-from simplibs.patterns.dates.pure.YEAR import YEAR
+from typing import Final
+# Outers
+from ...characters import DASH
+# Inners
+from .DAY import DAY
+from .MONTH import MONTH
+from .YEAR import YEAR
 
 
-ISO_DATE = YEAR + DASH + MONTH + DASH + DAY
+ISO_DATE: Final = YEAR + DASH + MONTH + DASH + DAY
 """Regex expression matching a date in ISO 8601 form.
 
 Init Params:

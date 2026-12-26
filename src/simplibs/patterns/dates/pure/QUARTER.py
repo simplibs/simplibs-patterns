@@ -1,9 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, Literal
 
 
-QUARTER = Literal("Q") + CharacterClass(CharacterRange("1", "4"))
+QUARTER: Final = Literal("Q") + CharacterClass(CharacterRange("1", "4"))
 """Regex expression matching a calendar quarter.
 
 Init Params:

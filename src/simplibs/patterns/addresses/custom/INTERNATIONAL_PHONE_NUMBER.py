@@ -1,9 +1,10 @@
-from simplibs.regex.presets.quantifiers import BETWEEN
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, NON_ZERO_DIGIT, PLUS_SIGN
+from typing import Final
+from simplibs.regex import BETWEEN
+# Outers
+from ...characters import DECIMAL_DIGIT, NON_ZERO_DIGIT, PLUS_SIGN
 
 
-INTERNATIONAL_PHONE_NUMBER = PLUS_SIGN + NON_ZERO_DIGIT + BETWEEN(DECIMAL_DIGIT, 6, 14)
+INTERNATIONAL_PHONE_NUMBER: Final = PLUS_SIGN + NON_ZERO_DIGIT + BETWEEN(DECIMAL_DIGIT, 6, 14)
 """Regex expression matching an international phone number in E.164 form.
 
 Init Params:

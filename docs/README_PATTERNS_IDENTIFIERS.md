@@ -50,7 +50,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`TAG_NAME`](#tag_name)
 - [`ELEMENT_NAME`](#element_name)
 
-[⬅️ Back to main README](../README.md#-identifiers--31-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -816,4 +818,10 @@ ELEMENT_NAME
 
 ---
 
-[⬅️ Back to main README](../README.md#-identifiers--31-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

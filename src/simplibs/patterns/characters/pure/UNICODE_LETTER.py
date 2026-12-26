@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.character_types import DIGIT, NON_WORD_CHARACTER
-# Patterns
-from simplibs.patterns.characters.pure.UNDERSCORE import UNDERSCORE
+from typing import Final
+from simplibs.regex import CharacterClass, DIGIT, NON_WORD_CHARACTER
+# Inners
+from .UNDERSCORE import UNDERSCORE
 
 
-UNICODE_LETTER = CharacterClass(NON_WORD_CHARACTER, DIGIT, UNDERSCORE, negate=True)
+UNICODE_LETTER: Final = CharacterClass(NON_WORD_CHARACTER, DIGIT, UNDERSCORE, negate=True)
 """Regex expression matching a single letter of any language.
 
 Init Params:

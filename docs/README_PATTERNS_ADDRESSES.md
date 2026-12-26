@@ -28,7 +28,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`ZIP_CODE`](#zip_code)
 - [`STREET_ADDRESS`](#street_address)
 
-[⬅️ Back to main README](../README.md#-addresses--9-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -40,17 +42,17 @@ Regex expression matching the part of an email address before the @.
 *(no parameters)*
 
 **Pattern:**
-One or more letters, digits or ``. _ % + -``.
+Runs of letters, digits or ``_ % + -``, separated by single dots.
 
 ```regex
-[a-zA-Z0-9._%+\-]+
+[a-zA-Z0-9_%+\-]+(?:\.[a-zA-Z0-9_%+\-]+)*
 ```
 
 **Example usage:**
 ```python
 EMAIL_LOCAL_PART
 # Matches: "john.doe", "user+tag", "a"
-# Does not match: "a@b", "", "a b"
+# Does not match: "a@b", "", "a b", ".a", "a.", "a..b"
 ```
 
 [▲ Back to top](#-table-of-contents)
@@ -121,13 +123,12 @@ Regex expression matching an email address.
 **Pattern:**
 An `EMAIL_LOCAL_PART`, `@` and a `DOMAIN` (at least two labels).
 
-```regex
-[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)+
-```
-
 **Notes:**
 
 A practical subset of RFC 5322: no quoted local parts, no comments, no IP-literal domains.
+
+Unicode local parts and internationalised domain names are not supported; the pattern matches
+ASCII email addresses.
 
 **Example usage:**
 ```python
@@ -148,21 +149,25 @@ Regex expression matching a phone number in a lenient written form.
 *(no parameters)*
 
 **Pattern:**
-An optional `+`, then digits mixed with spaces, hyphens and parentheses, ending in a digit (about 7–20 characters).
+An optional `+` and `(`, then 7 to 20 digits, with at most three spaces, hyphens or parentheses
+between two of them.
 
 ```regex
-\+?[0-9(][0-9 \-()]{5,18}[0-9]
+\+?\(?[0-9](?:[ \-()]{0,3}[0-9]){6,19}
 ```
 
 **Notes:**
 
-Lenient on purpose: the count of digits and the country rules are not checked.
+Lenient on purpose: country rules and the balance of parentheses are not checked.
+
+Country-specific phone-number grouping and exact digit counts are not validated; the pattern
+accepts a broad written form instead.
 
 **Example usage:**
 ```python
 PHONE_NUMBER
 # Matches: "+420 123 456 789", "(555) 123-4567", "555-1234"
-# Does not match: "12345", "abc", "+"
+# Does not match: "12345", "abc", "+", "((((((((1", "1     1"
 ```
 
 [▲ Back to top](#-table-of-contents)
@@ -211,6 +216,9 @@ Regex expression matching a postal code in a generic international form.
 **Notes:**
 
 Generic; it cannot reject malformed codes of a particular country.
+
+Country-specific postal-code formats are not enforced; the pattern is intended as a broad
+international fallback.
 
 **Example usage:**
 ```python
@@ -266,6 +274,9 @@ Text of word characters, spaces and ``. , ' - /`` that contains at least one let
 
 Locale-independent heuristic: it recognises the shape 'letters + a number', not a real address grammar.
 
+The pattern recognises the general shape of an address line rather than a locale-specific
+address grammar.
+
 **Example usage:**
 ```python
 STREET_ADDRESS
@@ -277,4 +288,10 @@ STREET_ADDRESS
 
 ---
 
-[⬅️ Back to main README](../README.md#-addresses--9-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

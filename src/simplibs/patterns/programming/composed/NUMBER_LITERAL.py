@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import NUMBER, SCIENTIFIC
+from typing import Final
+# Outers
+from ...numbers import NUMBER, SCIENTIFIC
 
 
-NUMBER_LITERAL = SCIENTIFIC | NUMBER
+NUMBER_LITERAL: Final = SCIENTIFIC | NUMBER
 """Regex expression matching an unsigned numeric literal.
 
 Init Params:

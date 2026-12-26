@@ -1,15 +1,17 @@
-from simplibs.regex.presets.quantifiers import OPTIONAL
-# Patterns
-from simplibs.patterns.characters import AT_SIGN
-from simplibs.patterns.web.pure.URL_USERINFO import URL_USERINFO
-from simplibs.patterns.web.composed.URL_FRAGMENT import URL_FRAGMENT
-from simplibs.patterns.web.composed.URL_HOST import URL_HOST
-from simplibs.patterns.web.composed.URL_PATH import URL_PATH
-from simplibs.patterns.web.composed.URL_PORT import URL_PORT
-from simplibs.patterns.web.composed.URL_QUERY import URL_QUERY
+from typing import Final
+from simplibs.regex import OPTIONAL
+# Outers
+from ...characters import AT_SIGN
+from ..pure.URL_USERINFO import URL_USERINFO
+# Inners
+from .URL_FRAGMENT import URL_FRAGMENT
+from .URL_HOST import URL_HOST
+from .URL_PATH import URL_PATH
+from .URL_PORT import URL_PORT
+from .URL_QUERY import URL_QUERY
 
 
-URL_LOCATION = OPTIONAL(URL_USERINFO + AT_SIGN) + URL_HOST + OPTIONAL(URL_PORT) + OPTIONAL(URL_PATH) + OPTIONAL(URL_QUERY) + OPTIONAL(URL_FRAGMENT)
+URL_LOCATION: Final = OPTIONAL(URL_USERINFO + AT_SIGN) + URL_HOST + OPTIONAL(URL_PORT) + OPTIONAL(URL_PATH) + OPTIONAL(URL_QUERY) + OPTIONAL(URL_FRAGMENT)
 """Regex expression matching everything of a URL after the scheme and ://.
 
 Init Params:

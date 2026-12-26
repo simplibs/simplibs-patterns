@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.composed.FOUR_DIGIT_NUMBER import FOUR_DIGIT_NUMBER
+from typing import Final
+# Outers
+from ..composed.FOUR_DIGIT_NUMBER import FOUR_DIGIT_NUMBER
 
 
-YEAR_NUMBER = FOUR_DIGIT_NUMBER
+YEAR_NUMBER: Final = FOUR_DIGIT_NUMBER
 """Regex expression matching a four-digit year.
 
 Init Params:

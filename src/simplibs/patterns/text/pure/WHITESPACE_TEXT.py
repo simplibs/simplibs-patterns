@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_types import WHITESPACE
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, WHITESPACE
 
 
-WHITESPACE_TEXT = ONE_OR_MORE(WHITESPACE)
+WHITESPACE_TEXT: Final = ONE_OR_MORE(WHITESPACE)
 """Regex expression matching text made only of whitespace.
 
 Init Params:

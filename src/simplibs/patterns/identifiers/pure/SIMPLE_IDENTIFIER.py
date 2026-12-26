@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-SIMPLE_IDENTIFIER = IDENTIFIER
+SIMPLE_IDENTIFIER: Final = IDENTIFIER
 """Regex expression matching a simple (unqualified) identifier.
 
 Init Params:

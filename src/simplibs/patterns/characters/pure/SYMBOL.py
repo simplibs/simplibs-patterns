@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
 
 
-SYMBOL = CharacterClass(Literal("$"), Literal("+"), Literal("<"), Literal("="), Literal(">"), Literal("^"), Literal("`"), Literal("|"), Literal("~"),)
+SYMBOL: Final = CharacterClass(Literal("$"), Literal("+"), Literal("<"), Literal("="), Literal(">"), Literal("^"), Literal("`"), Literal("|"), Literal("~"),)
 """Regex expression matching a single symbol character.
 
 Init Params:

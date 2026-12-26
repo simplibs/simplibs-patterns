@@ -1,25 +1,25 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_types import WORD_CHARACTER
-# Patterns
-from simplibs.patterns.characters import (
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, ONE_OR_MORE
+# Outers
+from ...characters import (
     COLON,
     DASH,
     DOT,
     PERCENT,
     TILDE,
+    UNDERSCORE,
 )
 
 
-URL_USERINFO = ONE_OR_MORE(CharacterClass(WORD_CHARACTER, DASH, DOT, COLON, TILDE, PERCENT))
+URL_USERINFO: Final = ONE_OR_MORE(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), UNDERSCORE, DASH, DOT, COLON, TILDE, PERCENT))
 """Regex expression matching the user information part of a URL.
 
 Init Params:
     (no parameters)
 
 Pattern:
-    Word characters, `-`, `.`, `:`, `~` or `%`, e.g. `user` or `user:password`.
-    Equivalent regex: `[\\w\\-.:~%]+`
+    ASCII letters, digits, `_`, `-`, `.`, `:`, `~` or `%`, e.g. `user` or `user:password`.
+    Equivalent regex: `[a-zA-Z0-9_\\-.:~%]+`
 
 Example:
     URL_USERINFO

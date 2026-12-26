@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.text.pure.WORD import WORD
+from typing import Final
+# Inners
+from .WORD import WORD
 
 
-SINGLE_WORD = WORD
+SINGLE_WORD: Final = WORD
 """Regex expression matching a single word.
 
 Init Params:

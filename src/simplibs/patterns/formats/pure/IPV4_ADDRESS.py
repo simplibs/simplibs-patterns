@@ -1,10 +1,11 @@
-from simplibs.regex.presets.quantifiers import EXACTLY
-# Patterns
-from simplibs.patterns.characters import DOT
-from simplibs.patterns.numbers import ZERO_TO_TWO_HUNDRED_FIFTY_FIVE
+from typing import Final
+from simplibs.regex import EXACTLY
+# Outers
+from ...characters import DOT
+from ...numbers import ZERO_TO_TWO_HUNDRED_FIFTY_FIVE
 
 
-IPV4_ADDRESS = ZERO_TO_TWO_HUNDRED_FIFTY_FIVE + EXACTLY(DOT + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE, 3)
+IPV4_ADDRESS: Final = ZERO_TO_TWO_HUNDRED_FIFTY_FIVE + EXACTLY(DOT + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE, 3)
 """Regex expression matching an IPv4 address.
 
 Init Params:

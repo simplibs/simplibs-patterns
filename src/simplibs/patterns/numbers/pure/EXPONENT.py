@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
 
 
-EXPONENT = CharacterClass(Literal("e"), Literal("E"))
+EXPONENT: Final = CharacterClass(Literal("e"), Literal("E"))
 """Regex expression matching the exponent marker of scientific notation.
 
 Init Params:

@@ -50,8 +50,10 @@ from simplibs.regex import (
     OPTIONAL,
     ZERO_OR_MORE,
 )
+# exceptions
+from .exceptions import SimplibsPatternsError
 # characters
-from simplibs.patterns.characters import (
+from .characters import (
     DECIMAL_DIGIT,
     NON_ZERO_DIGIT,
     BINARY_DIGIT,
@@ -91,7 +93,7 @@ from simplibs.patterns.characters import (
     ESCAPED_CHARACTER,
 )
 # text
-from simplibs.patterns.text import (
+from .text import (
     EMPTY_TEXT,
     NON_EMPTY_TEXT,
     CHARACTER,
@@ -132,7 +134,7 @@ from simplibs.patterns.text import (
     TEXT_BEFORE,
 )
 # numbers
-from simplibs.patterns.numbers import (
+from .numbers import (
     INTEGER,
     DECIMAL,
     NUMBER,
@@ -177,7 +179,7 @@ from simplibs.patterns.numbers import (
     LONGITUDE,
 )
 # identifiers
-from simplibs.patterns.identifiers import (
+from .identifiers import (
     IDENTIFIER_START_CHARACTER,
     IDENTIFIER_CHARACTER,
     IDENTIFIER,
@@ -211,7 +213,7 @@ from simplibs.patterns.identifiers import (
     IDENTIFIER_WITH_SUFFIX,
 )
 # dates
-from simplibs.patterns.dates import (
+from .dates import (
     YEAR,
     MONTH,
     DAY,
@@ -234,7 +236,7 @@ from simplibs.patterns.dates import (
     DATE_WITH_SEPARATOR,
 )
 # times
-from simplibs.patterns.times import (
+from .times import (
     HOUR,
     MINUTE,
     SECOND,
@@ -263,7 +265,7 @@ from simplibs.patterns.times import (
     UNIX_TIMESTAMP,
 )
 # structured
-from simplibs.patterns.structured import (
+from .structured import (
     OPENING_DELIMITER,
     CLOSING_DELIMITER,
     SEPARATOR,
@@ -281,7 +283,7 @@ from simplibs.patterns.structured import (
     TAB_SEPARATED_LIST,
 )
 # formats
-from simplibs.patterns.formats import (
+from .formats import (
     UUID,
     GUID,
     HEX_COLOR,
@@ -311,7 +313,7 @@ from simplibs.patterns.formats import (
     JWT,
 )
 # addresses
-from simplibs.patterns.addresses import (
+from .addresses import (
     IP_ADDRESS,
     EMAIL_LOCAL_PART,
     EMAIL_ADDRESS,
@@ -323,7 +325,7 @@ from simplibs.patterns.addresses import (
     PO_BOX,
 )
 # communication
-from simplibs.patterns.communication import (
+from .communication import (
     EMAIL,
     USERNAME,
     USER_HANDLE,
@@ -342,7 +344,7 @@ from simplibs.patterns.communication import (
     EMAIL_SUBJECT,
 )
 # web
-from simplibs.patterns.web import (
+from .web import (
     URL_SCHEME,
     URL_CHARACTER,
     URL_USERINFO,
@@ -383,7 +385,7 @@ from simplibs.patterns.web import (
     COOKIE,
 )
 # programming
-from simplibs.patterns.programming import (
+from .programming import (
     Language,
     OPERATOR,
     NUMBER_LITERAL,
@@ -397,6 +399,8 @@ from simplibs.patterns.programming import (
 
 
 __all__ = [
+    # exceptions
+    "SimplibsPatternsError",
 
     # Presets from regex lib:
     # anchors
@@ -798,4 +802,24 @@ so a caller never has to reach into the internal folder structure:
 | `communication` | Sub-Package | Communication artefacts.                            |
 | `web`           | Sub-Package | The web.                                            |
 | `programming`   | Sub-Package | Source-code constructs that depend on the language. |
+| `exceptions`    | Sub-Package | The mark of the library's errors.                   |
+| `_validations`  | Sub-Package | Argument checks shared by several domains.          |
+
+## What the Root Exports
+Every term of every domain, the `Language` enum, the presets of `simplibs-regex` and
+`SimplibsPatternsError`.
+
+## Why the Terms Are Exported Twice
+A domain with its own `__all__` usually stays out of the root. Here the library is one vocabulary,
+so `from simplibs.patterns import ISO_DATE` works next to `from simplibs.patterns.dates import ISO_DATE`.
+
+## Names of the Factories
+Parametrized factories are written in capitals (`LIST_OF`), like the terms and like the factories
+of `simplibs-regex` (`BETWEEN`): in an expression they stand for a term, not for an action.
+
+## What the Root Deliberately Does NOT Export
+The argument checks in the `_validations/` folders: they serve only the factories.
+
+## `__all__`
+Defined here and in the domain folders only.
 """

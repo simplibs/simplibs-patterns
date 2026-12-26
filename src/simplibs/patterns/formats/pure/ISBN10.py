@@ -1,12 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import EXACTLY
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    EXACTLY,
+)
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-ISBN10 = EXACTLY(DECIMAL_DIGIT, 9) + CharacterClass(CharacterRange("0", "9"), Literal("X"), Literal("x"))
+ISBN10: Final = EXACTLY(DECIMAL_DIGIT, 9) + CharacterClass(CharacterRange("0", "9"), Literal("X"), Literal("x"))
 """Regex expression matching an ISBN-10 without hyphens.
 
 Init Params:

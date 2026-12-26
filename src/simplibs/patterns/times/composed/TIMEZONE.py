@@ -1,9 +1,10 @@
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.times.composed.TIMEZONE_OFFSET import TIMEZONE_OFFSET
+from typing import Final
+from simplibs.regex import Literal
+# Inners
+from .TIMEZONE_OFFSET import TIMEZONE_OFFSET
 
 
-TIMEZONE = Literal("Z") | TIMEZONE_OFFSET
+TIMEZONE: Final = Literal("Z") | TIMEZONE_OFFSET
 """Regex expression matching an ISO 8601 time zone designator.
 
 Init Params:

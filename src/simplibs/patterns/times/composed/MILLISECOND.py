@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import DIGIT_NUMBER
+from typing import Final
+# Outers
+from ...numbers import DIGIT_NUMBER
 
 
-MILLISECOND = DIGIT_NUMBER(3)
+MILLISECOND: Final = DIGIT_NUMBER(3)
 """Regex expression matching three digits of milliseconds.
 
 Init Params:

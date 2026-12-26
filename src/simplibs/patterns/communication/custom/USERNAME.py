@@ -1,16 +1,15 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import BETWEEN
-from simplibs.regex.presets.character_classes import ALPHANUMERIC
-# Patterns
-from simplibs.patterns.characters import (
-    DASH,
-    DOT,
-    UNDERSCORE,
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    BETWEEN,
+    ALPHANUMERIC,
 )
+# Outers
+from ...characters import DASH, DOT, UNDERSCORE
 
 
-USERNAME = ALPHANUMERIC + BETWEEN(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DOT, UNDERSCORE, DASH), 2, 31)
+USERNAME: Final = ALPHANUMERIC + BETWEEN(CharacterClass(CharacterRange("a", "z"), CharacterRange("A", "Z"), CharacterRange("0", "9"), DOT, UNDERSCORE, DASH), 2, 31)
 """Regex expression matching a user name of 3–32 characters.
 
 Init Params:

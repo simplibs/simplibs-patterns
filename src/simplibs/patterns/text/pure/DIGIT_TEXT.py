@@ -1,9 +1,10 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import ONE_OR_MORE
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-DIGIT_TEXT = ONE_OR_MORE(DECIMAL_DIGIT)
+DIGIT_TEXT: Final = ONE_OR_MORE(DECIMAL_DIGIT)
 """Regex expression matching text made only of ASCII digits.
 
 Init Params:

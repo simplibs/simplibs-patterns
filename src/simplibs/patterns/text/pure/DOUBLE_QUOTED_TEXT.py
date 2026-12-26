@@ -1,10 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DOUBLE_QUOTE
+from typing import Final
+from simplibs.regex import CharacterClass, ZERO_OR_MORE
+# Outers
+from ...characters import DOUBLE_QUOTE
 
 
-DOUBLE_QUOTED_TEXT = DOUBLE_QUOTE + ZERO_OR_MORE(CharacterClass(DOUBLE_QUOTE, negate=True)) + DOUBLE_QUOTE
+DOUBLE_QUOTED_TEXT: Final = DOUBLE_QUOTE + ZERO_OR_MORE(CharacterClass(DOUBLE_QUOTE, negate=True)) + DOUBLE_QUOTE
 """Regex expression matching text in double quotes.
 
 Init Params:

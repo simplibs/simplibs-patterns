@@ -61,7 +61,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`LATITUDE`](#latitude)
 - [`LONGITUDE`](#longitude)
 
-[⬅️ Back to main README](../README.md#-numbers--42-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -445,7 +447,7 @@ Regex expression matching an integer greater than or equal to zero.
 `ZERO` or `POSITIVE`.
 
 ```regex
-[+\-]?0+|\+?0*[1-9][0-9]*
+\+?0*[1-9][0-9]*|[+\-]?0+
 ```
 
 **Example usage:**
@@ -470,7 +472,7 @@ Regex expression matching an integer less than or equal to zero.
 `ZERO` or `NEGATIVE`.
 
 ```regex
-[+\-]?0+|\-0*[1-9][0-9]*
+\-0*[1-9][0-9]*|[+\-]?0+
 ```
 
 **Example usage:**
@@ -647,7 +649,7 @@ PERMILLE
 Build a regex expression matching a number made of an exact count of digits.
 
 **Init Params:**
-* `count` (*int*): The exact number of digits.
+* `count` (*int*): The exact number of digits, at least 1.
 
 **Pattern:**
 Exactly `count` ASCII digits (leading zeros allowed).
@@ -928,6 +930,11 @@ Exactly four digits (`0000`–`9999`).
 [0-9]{4}
 ```
 
+**Notes:**
+
+The pattern accepts exactly four digits, so two-digit years and years outside the `0000`–`9999`
+range are not represented.
+
 **Example usage:**
 ```python
 YEAR_NUMBER
@@ -1114,4 +1121,16 @@ LONGITUDE
 
 ---
 
-[⬅️ Back to main README](../README.md#-numbers--42-terms)
+## Errors of this package
+
+| Error name | Card | Wraps | Raised by | When |
+|---|---|---|---|---|
+| `PATTERNS_REGEX_ARGUMENT_INVALID_ERROR` | `ParamError` | `TypeError` | `SIGNED` | An argument that has to be a regex expression is something else |
+| `PATTERNS_DIGIT_COUNT_ZERO_ERROR` | `ParamError` | `ValueError` | `DIGIT_NUMBER` | `count` is zero |
+
+Every card is also a `SimplibsPatternsError`. Other wrong values are refused by `simplibs-regex`
+with its own cards (`SimplibsRegexError`).
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

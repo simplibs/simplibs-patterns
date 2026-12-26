@@ -1,9 +1,8 @@
-from simplibs.regex.base_class import Regex
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.dates.pure.DAY import DAY
-from simplibs.patterns.dates.pure.MONTH import MONTH
-from simplibs.patterns.dates.pure.YEAR import YEAR
+from simplibs.regex import Regex, Literal
+# Outers
+from ..pure.DAY import DAY
+from ..pure.MONTH import MONTH
+from ..pure.YEAR import YEAR
 
 
 def DATE_WITH_SEPARATOR(separator: str) -> Regex:

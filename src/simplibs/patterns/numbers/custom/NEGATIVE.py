@@ -1,10 +1,10 @@
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, MINUS_SIGN, NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import Literal, ZERO_OR_MORE
+# Outers
+from ...characters import DECIMAL_DIGIT, MINUS_SIGN, NON_ZERO_DIGIT
 
 
-NEGATIVE = MINUS_SIGN + ZERO_OR_MORE(Literal("0")) + NON_ZERO_DIGIT + ZERO_OR_MORE(DECIMAL_DIGIT)
+NEGATIVE: Final = MINUS_SIGN + ZERO_OR_MORE(Literal("0")) + NON_ZERO_DIGIT + ZERO_OR_MORE(DECIMAL_DIGIT)
 """Regex expression matching an integer less than zero.
 
 Init Params:

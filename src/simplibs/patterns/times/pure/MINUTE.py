@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import MINUTE_NUMBER
+from typing import Final
+# Outers
+from ...numbers import MINUTE_NUMBER
 
 
-MINUTE = MINUTE_NUMBER
+MINUTE: Final = MINUTE_NUMBER
 """Regex expression matching a two-digit minute (00–59).
 
 Init Params:

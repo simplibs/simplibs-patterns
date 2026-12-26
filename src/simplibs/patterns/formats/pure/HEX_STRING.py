@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_classes import HEX_DIGIT
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, HEX_DIGIT
 
 
-HEX_STRING = ONE_OR_MORE(HEX_DIGIT)
+HEX_STRING: Final = ONE_OR_MORE(HEX_DIGIT)
 """Regex expression matching a string of hexadecimal digits.
 
 Init Params:

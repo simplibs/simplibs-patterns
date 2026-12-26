@@ -1,10 +1,10 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_types import WORD_CHARACTER
-# Patterns
-from simplibs.patterns.characters import HASH_SIGN
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, WORD_CHARACTER
+# Outers
+from ...characters import HASH_SIGN
 
 
-HASHTAG = HASH_SIGN + ONE_OR_MORE(WORD_CHARACTER)
+HASHTAG: Final = HASH_SIGN + ONE_OR_MORE(WORD_CHARACTER)
 """Regex expression matching a hashtag.
 
 Init Params:

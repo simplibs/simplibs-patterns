@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-ZERO_TO_NINE = DECIMAL_DIGIT
+ZERO_TO_NINE: Final = DECIMAL_DIGIT
 """Regex expression matching a single digit from 0 to 9.
 
 Init Params:

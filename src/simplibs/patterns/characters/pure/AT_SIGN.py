@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-AT_SIGN = Literal("@")
+AT_SIGN: Final = Literal("@")
 """Regex expression matching the at sign character.
 
 Init Params:

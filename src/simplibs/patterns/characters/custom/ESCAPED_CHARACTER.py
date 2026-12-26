@@ -1,11 +1,14 @@
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.any_character import ANY
-from simplibs.regex.presets.quantifiers import EXACTLY
-from simplibs.regex.presets.character_classes import HEX_DIGIT
-from simplibs.regex.presets.literals import BACKSLASH
+from typing import Final
+from simplibs.regex import (
+    Literal,
+    ANY,
+    EXACTLY,
+    HEX_DIGIT,
+    BACKSLASH,
+)
 
 
-ESCAPED_CHARACTER = BACKSLASH + (Literal("x") + EXACTLY(HEX_DIGIT, 2) | Literal("u") + EXACTLY(HEX_DIGIT, 4) | Literal("U") + EXACTLY(HEX_DIGIT, 8) | ANY)
+ESCAPED_CHARACTER: Final = BACKSLASH + (Literal("x") + EXACTLY(HEX_DIGIT, 2) | Literal("u") + EXACTLY(HEX_DIGIT, 4) | Literal("U") + EXACTLY(HEX_DIGIT, 8) | ANY)
 """Regex expression matching a single backslash escape sequence.
 
 Init Params:
@@ -29,10 +32,3 @@ Example:
     # Matches: "\\.", "\\n", "\\xFF", "\\u1234"
     # Does not match: "\\x4", "\\", "n"
 """
-
-_DESIGN_NOTES = """
-Language-specific escape grammars may eventually justify dedicated patterns or a language
-parameter. Keep `ESCAPED_CHARACTER` language-neutral unless such a distinction becomes
-necessary.
-"""
-

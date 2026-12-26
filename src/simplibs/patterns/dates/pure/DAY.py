@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers import DAY_NUMBER
+from typing import Final
+# Outers
+from ...numbers import DAY_NUMBER
 
 
-DAY = DAY_NUMBER
+DAY: Final = DAY_NUMBER
 """Regex expression matching a two-digit day.
 
 Init Params:

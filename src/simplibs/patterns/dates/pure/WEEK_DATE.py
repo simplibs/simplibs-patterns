@@ -1,12 +1,14 @@
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import DASH
-from simplibs.patterns.dates.pure.WEEKDAY import WEEKDAY
-from simplibs.patterns.dates.pure.YEAR import YEAR
-from simplibs.patterns.dates.custom.WEEK_NUMBER import WEEK_NUMBER
+from typing import Final
+from simplibs.regex import Literal
+# Outers
+from ...characters import DASH
+from ..custom.WEEK_NUMBER import WEEK_NUMBER
+# Inners
+from .WEEKDAY import WEEKDAY
+from .YEAR import YEAR
 
 
-WEEK_DATE = YEAR + Literal("-W") + WEEK_NUMBER + DASH + WEEKDAY
+WEEK_DATE: Final = YEAR + Literal("-W") + WEEK_NUMBER + DASH + WEEKDAY
 """Regex expression matching an ISO week date.
 
 Init Params:

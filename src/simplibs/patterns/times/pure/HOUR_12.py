@@ -1,11 +1,10 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-# Patterns
-from simplibs.patterns.characters import NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import CharacterClass, CharacterRange, Literal
+# Outers
+from ...characters import NON_ZERO_DIGIT
 
 
-HOUR_12 = Literal("0") + NON_ZERO_DIGIT | Literal("1") + CharacterClass(CharacterRange("0", "2"))
+HOUR_12: Final = Literal("0") + NON_ZERO_DIGIT | Literal("1") + CharacterClass(CharacterRange("0", "2"))
 """Regex expression matching a two-digit hour in 12-hour form.
 
 Init Params:

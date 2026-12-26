@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.NAMESPACE import NAMESPACE
+from typing import Final
+# Inners
+from .NAMESPACE import NAMESPACE
 
 
-NAMESPACE_NAME = NAMESPACE
+NAMESPACE_NAME: Final = NAMESPACE
 """Regex expression matching a namespace name.
 
 Init Params:

@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.addresses import EMAIL_ADDRESS
+from typing import Final
+# Outers
+from ...addresses import EMAIL_ADDRESS
 
 
-EMAIL = EMAIL_ADDRESS
+EMAIL: Final = EMAIL_ADDRESS
 """Regex expression matching an email address.
 
 Init Params:

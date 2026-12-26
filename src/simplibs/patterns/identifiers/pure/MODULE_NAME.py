@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-MODULE_NAME = IDENTIFIER
+MODULE_NAME: Final = IDENTIFIER
 """Regex expression matching a module name.
 
 Init Params:

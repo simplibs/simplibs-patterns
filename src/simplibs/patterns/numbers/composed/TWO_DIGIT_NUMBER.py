@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.composed.DIGIT_NUMBER import DIGIT_NUMBER
+from typing import Final
+# Inners
+from .DIGIT_NUMBER import DIGIT_NUMBER
 
 
-TWO_DIGIT_NUMBER = DIGIT_NUMBER(2)
+TWO_DIGIT_NUMBER: Final = DIGIT_NUMBER(2)
 """Regex expression matching a number of exactly two digits.
 
 Init Params:

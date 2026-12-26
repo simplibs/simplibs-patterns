@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.pure.IDENTIFIER import IDENTIFIER
+from typing import Final
+# Inners
+from .IDENTIFIER import IDENTIFIER
 
 
-CLASS_NAME = IDENTIFIER
+CLASS_NAME: Final = IDENTIFIER
 """Regex expression matching a class name.
 
 Init Params:

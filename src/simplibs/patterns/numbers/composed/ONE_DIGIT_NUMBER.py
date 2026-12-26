@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.numbers.composed.DIGIT_NUMBER import DIGIT_NUMBER
+from typing import Final
+# Inners
+from .DIGIT_NUMBER import DIGIT_NUMBER
 
 
-ONE_DIGIT_NUMBER = DIGIT_NUMBER(1)
+ONE_DIGIT_NUMBER: Final = DIGIT_NUMBER(1)
 """Regex expression matching a number of exactly one digit.
 
 Init Params:

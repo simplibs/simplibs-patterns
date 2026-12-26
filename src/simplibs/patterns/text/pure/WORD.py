@@ -1,8 +1,8 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-from simplibs.regex.presets.character_types import WORD_CHARACTER
+from typing import Final
+from simplibs.regex import ONE_OR_MORE, WORD_CHARACTER
 
 
-WORD = ONE_OR_MORE(WORD_CHARACTER)
+WORD: Final = ONE_OR_MORE(WORD_CHARACTER)
 """Regex expression matching a single word.
 
 Init Params:
@@ -13,7 +13,7 @@ Pattern:
     Equivalent regex: `\\w+`
 
 Notes:
-    A whole word, unlike `WORD_CHARACTER` (one character) and unlike `simplibs.regex` `WORD` (`\\w`, one character).
+    A whole word, unlike `WORD_CHARACTER` (one character).
 
 Example:
     WORD

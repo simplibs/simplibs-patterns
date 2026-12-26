@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.formats.pure.ISBN10 import ISBN10
-from simplibs.patterns.formats.pure.ISBN13 import ISBN13
+from typing import Final
+# Outers
+from ..pure.ISBN10 import ISBN10
+from ..pure.ISBN13 import ISBN13
 
 
-ISBN = ISBN13 | ISBN10
+ISBN: Final = ISBN13 | ISBN10
 """Regex expression matching an ISBN-10 or ISBN-13.
 
 Init Params:

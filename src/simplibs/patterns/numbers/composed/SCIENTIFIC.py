@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.numbers.composed.EXPONENT_PART import EXPONENT_PART
-from simplibs.patterns.numbers.composed.NUMBER import NUMBER
+from typing import Final
+# Inners
+from .EXPONENT_PART import EXPONENT_PART
+from .NUMBER import NUMBER
 
 
-SCIENTIFIC = NUMBER + EXPONENT_PART
+SCIENTIFIC: Final = NUMBER + EXPONENT_PART
 """Regex expression matching an unsigned number in scientific notation.
 
 Init Params:

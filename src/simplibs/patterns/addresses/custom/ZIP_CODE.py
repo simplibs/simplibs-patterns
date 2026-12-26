@@ -1,9 +1,10 @@
-from simplibs.regex.presets.quantifiers import EXACTLY, OPTIONAL
-# Patterns
-from simplibs.patterns.characters import DASH, DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import EXACTLY, OPTIONAL
+# Outers
+from ...characters import DASH, DECIMAL_DIGIT
 
 
-ZIP_CODE = EXACTLY(DECIMAL_DIGIT, 5) + OPTIONAL(DASH + EXACTLY(DECIMAL_DIGIT, 4))
+ZIP_CODE: Final = EXACTLY(DECIMAL_DIGIT, 5) + OPTIONAL(DASH + EXACTLY(DECIMAL_DIGIT, 4))
 """Regex expression matching a US ZIP code.
 
 Init Params:

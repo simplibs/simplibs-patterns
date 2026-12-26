@@ -1,10 +1,13 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.presets.quantifiers import ZERO_OR_MORE
-from simplibs.regex.presets.literals import TAB
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    ZERO_OR_MORE,
+    TAB,
+)
 
 
-HTTP_HEADER_VALUE = ZERO_OR_MORE(CharacterClass(TAB, CharacterRange(" ", "~")))
+HTTP_HEADER_VALUE: Final = ZERO_OR_MORE(CharacterClass(TAB, CharacterRange(" ", "~")))
 """Regex expression matching an HTTP header field value.
 
 Init Params:

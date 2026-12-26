@@ -1,9 +1,10 @@
-# Patterns
-from simplibs.patterns.times.pure.AM import AM
-from simplibs.patterns.times.pure.PM import PM
+from typing import Final
+# Outers
+from ..pure.AM import AM
+from ..pure.PM import PM
 
 
-MERIDIEM = AM | PM
+MERIDIEM: Final = AM | PM
 """Regex expression matching an AM/PM marker.
 
 Init Params:

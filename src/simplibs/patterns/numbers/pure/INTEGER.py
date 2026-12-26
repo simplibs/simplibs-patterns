@@ -1,9 +1,10 @@
-from simplibs.regex.presets.quantifiers import ONE_OR_MORE
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT
+from typing import Final
+from simplibs.regex import ONE_OR_MORE
+# Outers
+from ...characters import DECIMAL_DIGIT
 
 
-INTEGER = ONE_OR_MORE(DECIMAL_DIGIT)
+INTEGER: Final = ONE_OR_MORE(DECIMAL_DIGIT)
 """Regex expression matching an unsigned whole number.
 
 Init Params:

@@ -1,8 +1,8 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import CharacterClass, Literal
 
 
-BRACKET = CharacterClass(Literal("["), Literal("]"))
+BRACKET: Final = CharacterClass(Literal("["), Literal("]"))
 """Regex expression matching a single square bracket.
 
 Init Params:

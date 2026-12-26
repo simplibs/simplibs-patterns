@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-AMPERSAND = Literal("&")
+AMPERSAND: Final = Literal("&")
 """Regex expression matching the ampersand character.
 
 Init Params:

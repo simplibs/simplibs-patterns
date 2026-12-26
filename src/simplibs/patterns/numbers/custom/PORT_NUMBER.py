@@ -1,12 +1,16 @@
-from simplibs.regex.elements.CharacterClass import CharacterClass
-from simplibs.regex.elements.CharacterRange import CharacterRange
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import BETWEEN, EXACTLY
-# Patterns
-from simplibs.patterns.characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
+from typing import Final
+from simplibs.regex import (
+    CharacterClass,
+    CharacterRange,
+    Literal,
+    BETWEEN,
+    EXACTLY,
+)
+# Outers
+from ...characters import DECIMAL_DIGIT, NON_ZERO_DIGIT
 
 
-PORT_NUMBER = Literal("6553") + CharacterClass(CharacterRange("0", "5")) | Literal("655") + CharacterClass(CharacterRange("0", "2")) + DECIMAL_DIGIT | Literal("65") + CharacterClass(CharacterRange("0", "4")) + EXACTLY(DECIMAL_DIGIT, 2) | Literal("6") + CharacterClass(CharacterRange("0", "4")) + EXACTLY(DECIMAL_DIGIT, 3) | CharacterClass(CharacterRange("1", "5")) + EXACTLY(DECIMAL_DIGIT, 4) | NON_ZERO_DIGIT + BETWEEN(DECIMAL_DIGIT, 0, 3) | Literal("0")
+PORT_NUMBER: Final = Literal("6553") + CharacterClass(CharacterRange("0", "5")) | Literal("655") + CharacterClass(CharacterRange("0", "2")) + DECIMAL_DIGIT | Literal("65") + CharacterClass(CharacterRange("0", "4")) + EXACTLY(DECIMAL_DIGIT, 2) | Literal("6") + CharacterClass(CharacterRange("0", "4")) + EXACTLY(DECIMAL_DIGIT, 3) | CharacterClass(CharacterRange("1", "5")) + EXACTLY(DECIMAL_DIGIT, 4) | NON_ZERO_DIGIT + BETWEEN(DECIMAL_DIGIT, 0, 3) | Literal("0")
 """Regex expression matching a network port number.
 
 Init Params:

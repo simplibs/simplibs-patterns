@@ -1,8 +1,9 @@
-# Patterns
-from simplibs.patterns.identifiers.custom.TAG_NAME import TAG_NAME
+from typing import Final
+# Inners
+from .TAG_NAME import TAG_NAME
 
 
-ELEMENT_NAME = TAG_NAME
+ELEMENT_NAME: Final = TAG_NAME
 """Regex expression matching a markup element name.
 
 Init Params:

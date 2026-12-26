@@ -1,16 +1,17 @@
-from simplibs.regex.elements.Literal import Literal
-from simplibs.regex.presets.quantifiers import (
+from typing import Final
+from simplibs.regex import (
+    Literal,
     EXACTLY,
     ONE_OR_MORE,
     OPTIONAL,
     ZERO_OR_MORE,
 )
-# Patterns
-from simplibs.patterns.characters import COMMA, DOT, SPACE
-from simplibs.patterns.numbers import INTEGER, ZERO_TO_TWO_HUNDRED_FIFTY_FIVE
+# Outers
+from ...characters import COMMA, DOT, SPACE
+from ...numbers import INTEGER, ZERO_TO_TWO_HUNDRED_FIFTY_FIVE
 
 
-RGBA_COLOR = Literal("rgba(") + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE + EXACTLY(COMMA + ZERO_OR_MORE(SPACE) + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE, 2) + COMMA + ZERO_OR_MORE(SPACE) + (Literal("0") + OPTIONAL(DOT + INTEGER) | Literal("1") + OPTIONAL(DOT + ONE_OR_MORE(Literal("0"))) | DOT + INTEGER) + Literal(")")
+RGBA_COLOR: Final = Literal("rgba(") + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE + EXACTLY(COMMA + ZERO_OR_MORE(SPACE) + ZERO_TO_TWO_HUNDRED_FIFTY_FIVE, 2) + COMMA + ZERO_OR_MORE(SPACE) + (Literal("0") + OPTIONAL(DOT + INTEGER) | Literal("1") + OPTIONAL(DOT + ONE_OR_MORE(Literal("0"))) | DOT + INTEGER) + Literal(")")
 """Regex expression matching a CSS rgba() color.
 
 Init Params:

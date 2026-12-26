@@ -57,7 +57,9 @@ All expressions are `simplibs.regex` objects: combine them with `+` (sequence) a
 - [`TEXT_AFTER`](#text_after)
 - [`TEXT_BEFORE`](#text_before)
 
-[⬅️ Back to main README](../README.md#-text--38-terms)
+- [Errors of this package](#errors-of-this-package)
+
+[⬅️ Back to main README](../README.md#-quick-reference)
 
 ---
 
@@ -173,7 +175,7 @@ One or more word characters (letters, digits, underscore) without any separator.
 
 **Notes:**
 
-A whole word, unlike `WORD_CHARACTER` (one character) and unlike `simplibs.regex` `WORD` (`\w`, one character).
+A whole word, unlike `WORD_CHARACTER` (one character).
 
 **Example usage:**
 ```python
@@ -787,18 +789,18 @@ Build a regex expression matching text enclosed by an opening and a closing stri
 
 **Pattern:**
 1. The literal `opening`.
-2. As few characters as possible (lazy).
+2. Any characters that do not begin the `closing` string.
 3. The literal `closing`.
 
 **Notes:**
 
-Lazy: takes the nearest closing string, so `a <b> c <d>` yields `<b>`, not everything up to the last `>`.
+Takes the nearest closing string, so `a <b> c <d>` yields `<b>`, not everything up to the last `>`.
 The delimiters are part of the match.
 
 **Example usage:**
 ```python
 pattern = TEXT_BETWEEN("<", ">")
-# Regex: <.*?>
+# Regex: <(?:(?!>).)*>
 # Finds "<b>" in "a <b> c <d>"
 # No match in: "no brackets"
 ```
@@ -1033,4 +1035,10 @@ pattern = TEXT_BEFORE("=")
 
 ---
 
-[⬅️ Back to main README](../README.md#-text--38-terms)
+## Errors of this package
+
+It raises no cards of its own: a refusal of `simplibs-regex` surfaces unchanged.
+
+---
+
+[⬅️ Back to main README](../README.md#-quick-reference)

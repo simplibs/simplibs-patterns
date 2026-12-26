@@ -1,7 +1,8 @@
-from simplibs.regex.elements.Literal import Literal
+from typing import Final
+from simplibs.regex import Literal
 
 
-SINGLE_QUOTE = Literal("'")
+SINGLE_QUOTE: Final = Literal("'")
 """Regex expression matching the single quote character.
 
 Init Params:
